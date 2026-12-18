@@ -1,0 +1,1422 @@
+{
+ "source": "Sources/SettingsUI.swift",
+ "controls": [
+  {
+   "pane": "nowPlaying",
+   "card": "Players",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Videos in the browser",
+   "caption": "Safari, Chrome, Brave and Edge: YouTube, Spotify Web, SoundCloud and more",
+   "binding": "browsersOn"
+  },
+  {
+   "pane": "island",
+   "card": "Size",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "bigIsland",
+   "options": [],
+   "items_var": "(inline)"
+  },
+  {
+   "pane": "island",
+   "card": "Shape",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "floatingIsland",
+   "options": [],
+   "items_var": "(inline)"
+  },
+  {
+   "pane": "island",
+   "card": "Open",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Open with",
+   "options": [
+    "Hover",
+    "Click",
+    "Haptic feedback",
+    "A soft tap on the trackpad when the island opens",
+    "Wide dashboard straight away",
+    "Music, mirror and weather together",
+    "Fade out when nothing is playing",
+    "Keep it open",
+    "It will not close when you move away",
+    "Music bars and pixel pet",
+    "The pet sits where the record sits. \\\"All 3 bears\\\" is a brown bear, a panda and a polar bear walking as one stack.",
+    "Bars style",
+    "Smooth",
+    "Pixel"
+   ],
+   "binding": "eqStyle"
+  },
+  {
+   "pane": "island",
+   "card": "Open",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Haptic feedback",
+   "caption": "A soft tap on the trackpad when the island opens",
+   "binding": "hapticsOn"
+  },
+  {
+   "pane": "island",
+   "card": "Open",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Wide dashboard straight away",
+   "caption": "Music, mirror and weather together",
+   "binding": "bigIsland"
+  },
+  {
+   "pane": "island",
+   "card": "Open",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Fade out when nothing is playing",
+   "caption": null,
+   "binding": "hideWhenIdle"
+  },
+  {
+   "pane": "island",
+   "card": "Open",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Keep it open",
+   "caption": "It will not close when you move away",
+   "binding": "keepOpen"
+  },
+  {
+   "pane": "island",
+   "card": "Music bars and pixel pet",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Pixel pet when nothing is playing",
+   "caption": "Sleeps with no player open, walks when music stops, peeks every 10 s while it plays",
+   "binding": "catOn"
+  },
+  {
+   "pane": "island",
+   "card": "Music bars and pixel pet",
+   "kind": "chips",
+   "conditions": [
+    "s.catOn"
+   ],
+   "label": "Pet",
+   "options": [
+    "Cat",
+    "Brown bear",
+    "Panda",
+    "Polar bear",
+    "All 3 bears",
+    "Goku"
+   ],
+   "binding": "petChoice"
+  },
+  {
+   "pane": "island",
+   "card": "Music bars and pixel pet",
+   "kind": "toggle",
+   "conditions": [
+    "s.catOn",
+    "s.petChoice == 5"
+   ],
+   "label": "Goku warms up when the music stops",
+   "caption": "Your warm-up clip loops in the island while nothing plays. While music plays, your attack clip flies in from the left edge every 10 s.",
+   "binding": "gokuWarmup"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "glassStyle",
+   "options": [],
+   "items_var": "(inline)"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "chips",
+   "conditions": [
+    "s.glassStyle"
+   ],
+   "label": "Frost",
+   "options": [
+    "Light",
+    "Medium",
+    "Heavy",
+    "Solid"
+   ],
+   "binding": "glassMaterial"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "slider",
+   "conditions": [
+    "s.glassStyle"
+   ],
+   "label": "Darkness",
+   "binding": "glassTint",
+   "min": 0.0,
+   "max": 0.8,
+   "format": "%.2f"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "toggle",
+   "conditions": [
+    "s.glassStyle"
+   ],
+   "label": "Fade from the notch",
+   "caption": "Black at the notch, clearing to frosted glass below",
+   "binding": "glassFade"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "toggle",
+   "conditions": [
+    "s.glassStyle"
+   ],
+   "label": "Liquid glass",
+   "caption": "A Metal shader: crystal clear at the bottom, with a bright rim and a soft glow inside it",
+   "binding": "glassLiquid"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "turntable",
+   "options": [],
+   "items_var": "(inline)"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Left button",
+   "options": [
+    "Heart",
+    "Disabled",
+    "Size",
+    "Animation speed",
+    "Pages",
+    "The icons down the right edge of the wide dashboard.",
+    "Moments",
+    "Little pop-ups that slide out either side of the notch.",
+    "Pop-ups",
+    "The master switch for the ones below",
+    "Volume and brightness",
+    "Charging",
+    "Focus",
+    "Headphones",
+    "Trial",
+    "While the free days last, a small note such as \\\"2 DAYS TRIAL LEFT\\\" slides out of the notch. It waits for other pop-ups and for the island to be closed. Click it for the exact end date.",
+    "Trial countdown in the notch",
+    "Stays for (seconds)",
+    "%.0f",
+    "Preview",
+    "The real lock screen, live. Every switch below changes it here at once. Pick which stage to look at.",
+    "",
+    "Record",
+    "Cover",
+    "Lyrics",
+    "Sounds",
+    "Lock sound",
+    "Tink",
+    "Unlock sound",
+    "Pop",
+    "Lock screen",
+    "Show on the lock screen",
+    "Record, cover and lyrics when the Mac locks",
+    "Starts with",
+    "Record",
+    "Cover",
+    "Lyrics"
+   ],
+   "binding": "lockStage"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Size",
+   "binding": "islandScale",
+   "min": 0.8,
+   "max": 1.3,
+   "format": "%.2f"
+  },
+  {
+   "pane": "island",
+   "card": "Look",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Animation speed",
+   "binding": "animSpeed",
+   "min": 0.6,
+   "max": 2.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "island",
+   "card": "Moments",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Pop-ups",
+   "caption": "The master switch for the ones below",
+   "binding": "toastsOn"
+  },
+  {
+   "pane": "island",
+   "card": "Moments",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Volume and brightness",
+   "caption": null,
+   "binding": "toastVolume"
+  },
+  {
+   "pane": "island",
+   "card": "Moments",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Charging",
+   "caption": null,
+   "binding": "toastCharging"
+  },
+  {
+   "pane": "island",
+   "card": "Moments",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Focus",
+   "caption": null,
+   "binding": "toastFocus"
+  },
+  {
+   "pane": "island",
+   "card": "Moments",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Headphones",
+   "caption": null,
+   "binding": "toastHeadphones"
+  },
+  {
+   "pane": "island",
+   "card": "Trial",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Trial countdown in the notch",
+   "caption": null,
+   "binding": "trialNoticeOn"
+  },
+  {
+   "pane": "island",
+   "card": "Trial",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Stays for (seconds)",
+   "binding": "trialNoticeSeconds",
+   "min": 2.0,
+   "max": 15.0,
+   "format": "%.0f"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Lock screen",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Show on the lock screen",
+   "caption": "Record, cover and lyrics when the Mac locks",
+   "binding": "lockLyricsOn"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Lock screen",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Play, pause and skip in the card",
+   "caption": null,
+   "binding": "lockControlsOn"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Lock screen",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Clock with the lyrics",
+   "caption": "The date and time in glass, where the system clock sits",
+   "binding": "lockClockOn"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Small record in cover and lyrics",
+   "caption": null,
+   "binding": "lockRecordOn"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Record size",
+   "binding": "lockRecordSize",
+   "min": 100.0,
+   "max": 240.0,
+   "format": "%.0f"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Screen darkening",
+   "binding": "lockDim",
+   "min": 0.0,
+   "max": 1.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Song title and artist",
+   "caption": null,
+   "binding": "lockTitleOn"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Next line",
+   "caption": null,
+   "binding": "lockNextLineOn"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Glass",
+   "options": [
+    "Liquid",
+    "Frosted",
+    "Dark"
+   ],
+   "binding": "lockGlass"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Look",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Lens bend",
+   "binding": "lensBend",
+   "min": 0.0,
+   "max": 1.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lockScreen",
+   "card": "Try it",
+   "kind": "button",
+   "conditions": [],
+   "label": "Preview for 10 seconds"
+  },
+  {
+   "pane": "desktop",
+   "card": "Widget",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Show the desktop widget",
+   "caption": "Click it to switch style, drag it to move it",
+   "binding": "widgetOn"
+  },
+  {
+   "pane": "desktop",
+   "card": "Widget",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "widgetStyle",
+   "options": [],
+   "items_var": "(inline)"
+  },
+  {
+   "pane": "desktop",
+   "card": "Lyrics",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Lyrics on the desktop",
+   "caption": "A card in your chosen lyric style. Drag it anywhere",
+   "binding": "desktopLyricsOn"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Preview",
+   "kind": "tiles",
+   "conditions": [],
+   "label": "lyricStyleTiles",
+   "binding": "lyricStyle",
+   "items_var": "lyricStyleTiles",
+   "options": [
+    {
+     "title": "Constellation",
+     "caption": "Words join into a network"
+    },
+    {
+     "title": "Big Words",
+     "caption": "One huge word at a time"
+    },
+    {
+     "title": "Focus",
+     "caption": "The line in focus"
+    },
+    {
+     "title": "Terminal",
+     "caption": "Typed out in green"
+    },
+    {
+     "title": "Aura",
+     "caption": "A turning drum of words"
+    },
+    {
+     "title": "Mist",
+     "caption": "Sharp cover, drifting fog, words fly in"
+    },
+    {
+     "title": "Lens",
+     "caption": "Three words, glass-streak changes"
+    },
+    {
+     "title": "Web",
+     "caption": "A spider spins each line into a web"
+    },
+    {
+     "title": "Chrome",
+     "caption": "Inflated liquid-chrome words"
+    },
+    {
+     "title": "Orbit",
+     "caption": "Every word rides a wide, tilted oval"
+    },
+    {
+     "title": "Fly Through 2",
+     "caption": "Words fly in from a vanishing point"
+    },
+    {
+     "title": "Spiral",
+     "caption": "Words orbit a ring in 3D"
+    },
+    {
+     "title": "Plunge",
+     "caption": "One word, camera zooms through"
+    },
+    {
+     "title": "Tideline",
+     "caption": "Words ride a glowing wave"
+    },
+    {
+     "title": "Polaris",
+     "caption": "Every word a star in a thin star-map"
+    },
+    {
+     "title": "Globe",
+     "caption": "Words orbit a glass sphere"
+    }
+   ]
+  },
+  {
+   "pane": "lyrics",
+   "card": "Chrome",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 8"
+   ],
+   "label": "Letter shake",
+   "binding": "chromeShake",
+   "min": 0.0,
+   "max": 1.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Chrome",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 8"
+   ],
+   "label": "Shine",
+   "binding": "chromeShine",
+   "min": 0.4,
+   "max": 1.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Chrome",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 8"
+   ],
+   "label": "Glints",
+   "binding": "chromeSparkles",
+   "min": 0.0,
+   "max": 1.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Chrome",
+   "kind": "chips",
+   "conditions": [
+    "s.lyricStyle == 8"
+   ],
+   "label": "Letterforms",
+   "options": [
+    "Rounded",
+    "Cooper Black"
+   ],
+   "binding": "chromeFace"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Globe",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 15"
+   ],
+   "label": "Globe size",
+   "binding": "globeSize",
+   "min": 0.3,
+   "max": 0.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Globe",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 15"
+   ],
+   "label": "Thin glass edge",
+   "caption": null,
+   "binding": "globeOutline"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Globe",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 15"
+   ],
+   "label": "Colours from the album cover",
+   "caption": null,
+   "binding": "globeAlbumColour"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Plunge",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 12"
+   ],
+   "label": "Motion blur",
+   "binding": "wellBlur",
+   "min": 0.0,
+   "max": 1.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Plunge",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 12"
+   ],
+   "label": "Camera",
+   "binding": "wellCamera",
+   "min": 0.0,
+   "max": 1.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Plunge",
+   "kind": "chips",
+   "conditions": [
+    "s.lyricStyle == 12"
+   ],
+   "label": "Letterforms",
+   "options": [
+    "System bold",
+    "Rounded heavy"
+   ],
+   "binding": "wellFace"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Spiral",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 11"
+   ],
+   "label": "Motion blur",
+   "binding": "spiralBlur",
+   "min": 0.0,
+   "max": 1.5,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Spiral",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 11"
+   ],
+   "label": "Display frame",
+   "caption": null,
+   "binding": "spiralFrame"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Motion blur",
+   "binding": "flyBlur",
+   "min": 0.0,
+   "max": 2.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Glow",
+   "binding": "flyGlow",
+   "min": 0.0,
+   "max": 2.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Word weight",
+   "binding": "flyWeight",
+   "min": 0.5,
+   "max": 0.65,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Particles",
+   "caption": null,
+   "binding": "flyParticles"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Tint with cover colour",
+   "caption": null,
+   "binding": "flyTint"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Lit frame",
+   "caption": null,
+   "binding": "flyFrame"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Fly Through 2",
+   "kind": "toggle",
+   "conditions": [
+    "s.lyricStyle == 10"
+   ],
+   "label": "Clock and track",
+   "caption": null,
+   "binding": "flyClock"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Where",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Open when locked",
+   "caption": null,
+   "binding": "lockLyricsOn"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Where",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "On the desktop",
+   "caption": null,
+   "binding": "desktopLyricsOn"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Where",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Keep the screen on while lyrics play",
+   "caption": null,
+   "binding": "screenKeeper"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Colour",
+   "conditions": [
+    "s.lyricColorMode == 2"
+   ],
+   "kind": "colour",
+   "label": "Custom colour",
+   "binding": "lyricR",
+   "bindings": [
+    "lyricR",
+    "lyricG",
+    "lyricB"
+   ]
+  },
+  {
+   "pane": "lyrics",
+   "card": "Colour",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Style",
+   "options": [
+    "Classic",
+    "Fluid",
+    "Direct",
+    "White",
+    "Black"
+   ],
+   "binding": "lyricBgStyle"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Colour",
+   "kind": "slider",
+   "conditions": [
+    "s.lyricBgStyle == 1"
+   ],
+   "label": "Blur",
+   "binding": "fluidBlur",
+   "min": 0.0,
+   "max": 1.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Colour",
+   "kind": "chips",
+   "conditions": [
+    "s.lyricBgStyle == 0"
+   ],
+   "label": "Desktop card",
+   "options": [
+    "Dark",
+    "Album cover"
+   ],
+   "binding": "lyricBackground"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Colour",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Constellation behind Aura and Big Words",
+   "caption": null,
+   "binding": "constellationBehind"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Colour",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Twinkling stars",
+   "caption": null,
+   "binding": "starsOn"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Timing",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Seconds early",
+   "binding": "lyricOffset",
+   "min": -2.0,
+   "max": 2.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "lyrics",
+   "card": "Timing",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Scatter (desktop card)",
+   "binding": "lyricScatter",
+   "min": 0.0,
+   "max": 1.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "sound",
+   "card": "Equalizer",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Show the equalizer in the island",
+   "caption": null,
+   "binding": "eqOn"
+  },
+  {
+   "pane": "sound",
+   "card": "Equalizer",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Style",
+   "options": [
+    "Smooth",
+    "Pixel"
+   ],
+   "binding": "eqStyle"
+  },
+  {
+   "pane": "sound",
+   "card": "Equalizer",
+   "conditions": [],
+   "kind": "stepper",
+   "label": "Bars",
+   "binding": "eqBars",
+   "min": 3.0,
+   "max": 8.0
+  },
+  {
+   "pane": "sound",
+   "card": "Equalizer",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Colour",
+   "options": [
+    "White",
+    "Rainbow"
+   ],
+   "binding": "eqColorMode"
+  },
+  {
+   "pane": "sound",
+   "card": "Equalizer",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Sensitivity",
+   "binding": "eqSensitivity",
+   "min": 0.3,
+   "max": 3.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "sound",
+   "card": "Edge bars",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Volume and brightness on the screen edges",
+   "caption": "Hover a bar to widen it, drag to change",
+   "binding": "edgeSlidersOn"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Preview",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Beat Glow",
+   "caption": null,
+   "binding": "glowOn"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Preview",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Only while music is playing",
+   "caption": null,
+   "binding": "glowOnlyWhilePlaying"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Style",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "glowStyle",
+   "options": [
+    {
+     "title": "Rim",
+     "caption": "A line of light round the whole screen"
+    },
+    {
+     "title": "Edges",
+     "caption": "Light along every edge"
+    },
+    {
+     "title": "Corners",
+     "caption": "Out of the four corners"
+    },
+    {
+     "title": "Sides",
+     "caption": "Left and right only"
+    }
+   ],
+   "items_var": "glowStyleTiles"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Thickness",
+   "binding": "glowThickness",
+   "min": 2.0,
+   "max": 24.0,
+   "format": "%.0f"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Brightness",
+   "binding": "glowIntensity",
+   "min": 0.2,
+   "max": 1.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Softness",
+   "binding": "glowBlur",
+   "min": 4.0,
+   "max": 40.0,
+   "format": "%.0f"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Motion",
+   "options": [
+    "To the beat",
+    "Steady"
+   ],
+   "binding": "glowMotion"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "slider",
+   "conditions": [
+    "s.glowMotion == 1"
+   ],
+   "label": "Pulse (BPM)",
+   "binding": "glowBPM",
+   "min": 60.0,
+   "max": 180.0,
+   "format": "%.0f"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Colours",
+   "options": [
+    "From the album",
+    "My colour",
+    "Rainbow"
+   ],
+   "binding": "glowColorMode"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "conditions": [
+    "s.glowColorMode == 1"
+   ],
+   "kind": "colour",
+   "label": "My colour",
+   "binding": "glowR",
+   "bindings": [
+    "glowR",
+    "glowG",
+    "glowB"
+   ]
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "On the lock screen",
+   "caption": null,
+   "binding": "glowOnLock"
+  },
+  {
+   "pane": "beatGlow",
+   "card": "Light",
+   "kind": "button",
+   "conditions": [],
+   "label": "Reset Beat Glow"
+  },
+  {
+   "pane": "keys",
+   "card": "Key sounds",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "A click on every key press",
+   "caption": "A click when a key goes down and a softer one when it comes up",
+   "binding": "keySoundsOn"
+  },
+  {
+   "pane": "keys",
+   "card": "Key sounds",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Set",
+   "options": [
+    "Office",
+    "Retro",
+    "Soft"
+   ],
+   "binding": "keySoundSet"
+  },
+  {
+   "pane": "keys",
+   "card": "Key sounds",
+   "kind": "slider",
+   "conditions": [],
+   "label": "Volume",
+   "binding": "keySoundVolume",
+   "min": 0.0,
+   "max": 1.0,
+   "format": "%.2f"
+  },
+  {
+   "pane": "keys",
+   "card": "Key sounds",
+   "kind": "button",
+   "conditions": [],
+   "label": "Play a test click"
+  },
+  {
+   "pane": "headphones",
+   "card": "In the player",
+   "conditions": [],
+   "kind": "tiles",
+   "label": "",
+   "binding": "headphoneIcon",
+   "options": [],
+   "items_var": "(inline)"
+  },
+  {
+   "pane": "headphones",
+   "card": "Headphones",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Pop-up when they connect",
+   "caption": null,
+   "binding": "toastHeadphones"
+  },
+  {
+   "pane": "faceUnlock",
+   "card": "Headphones",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Lock private tabs until it's you",
+   "caption": null,
+   "binding": "faceLockOn"
+  },
+  {
+   "pane": "faceUnlock",
+   "card": "Headphones",
+   "kind": "button",
+   "conditions": [
+    "face.enrolled > 0"
+   ],
+   "label": "Remove my face data"
+  },
+  {
+   "pane": "general",
+   "card": "Show",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Dynamic island",
+   "caption": null,
+   "binding": "islandOn"
+  },
+  {
+   "pane": "general",
+   "card": "Show",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Lock screen lyrics",
+   "caption": null,
+   "binding": "lockLyricsOn"
+  },
+  {
+   "pane": "general",
+   "card": "Show",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Beat Glow",
+   "caption": null,
+   "binding": "glowOn"
+  },
+  {
+   "pane": "general",
+   "card": "Show",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Desktop widget",
+   "caption": null,
+   "binding": "widgetOn"
+  },
+  {
+   "pane": "general",
+   "card": "Show",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Lyrics on the desktop",
+   "caption": null,
+   "binding": "desktopLyricsOn"
+  },
+  {
+   "pane": "general",
+   "card": "Show",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Volume and brightness edge bars",
+   "caption": null,
+   "binding": "edgeSlidersOn"
+  },
+  {
+   "pane": "general",
+   "card": "Startup",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Open Spindle at login",
+   "caption": null,
+   "binding": "launchAtLogin"
+  },
+  {
+   "pane": "general",
+   "card": "Startup",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Menu bar icon",
+   "caption": null,
+   "binding": "showMenuIcon"
+  },
+  {
+   "pane": "general",
+   "card": "Units and clock",
+   "kind": "toggle",
+   "conditions": [],
+   "label": "Temperature in \u00b0F",
+   "caption": null,
+   "binding": "fahrenheit"
+  },
+  {
+   "pane": "general",
+   "card": "Units and clock",
+   "kind": "chips",
+   "conditions": [],
+   "label": "Clock font",
+   "options": [
+    "Rounded",
+    "Serif",
+    "Mono"
+   ],
+   "binding": "clockFont"
+  },
+  {
+   "pane": "general",
+   "card": "Permissions",
+   "kind": "permission",
+   "conditions": [],
+   "label": "Audio capture",
+   "caption": "Equalizer and Beat Glow follow the music. Asked once."
+  },
+  {
+   "pane": "general",
+   "card": "Permissions",
+   "kind": "permission",
+   "conditions": [],
+   "label": "Accessibility",
+   "caption": "Typing speed and key sounds"
+  },
+  {
+   "pane": "general",
+   "card": "Permissions",
+   "kind": "permission",
+   "conditions": [],
+   "label": "Camera",
+   "caption": "Mirror and Face Unlock"
+  },
+  {
+   "pane": "general",
+   "card": "Permissions",
+   "kind": "permission",
+   "conditions": [],
+   "label": "Automation",
+   "caption": "Spotify, Music, Safari and Chrome"
+  },
+  {
+   "pane": "general",
+   "card": "Permissions",
+   "kind": "permission",
+   "conditions": [],
+   "label": "Location",
+   "caption": "Weather. Without it your approximate city is used"
+  },
+  {
+   "pane": "general",
+   "card": "Permissions",
+   "kind": "permission",
+   "conditions": [],
+   "label": "Full Disk Access",
+   "caption": "Focus mode pop-up"
+  }
+ ],
+ "tile_sets": {
+  "lyricStyleTiles": [
+   {
+    "title": "Constellation",
+    "caption": "Words join into a network"
+   },
+   {
+    "title": "Big Words",
+    "caption": "One huge word at a time"
+   },
+   {
+    "title": "Focus",
+    "caption": "The line in focus"
+   },
+   {
+    "title": "Terminal",
+    "caption": "Typed out in green"
+   },
+   {
+    "title": "Aura",
+    "caption": "A turning drum of words"
+   },
+   {
+    "title": "Mist",
+    "caption": "Sharp cover, drifting fog, words fly in"
+   },
+   {
+    "title": "Lens",
+    "caption": "Three words, glass-streak changes"
+   },
+   {
+    "title": "Web",
+    "caption": "A spider spins each line into a web"
+   },
+   {
+    "title": "Chrome",
+    "caption": "Inflated liquid-chrome words"
+   },
+   {
+    "title": "Orbit",
+    "caption": "Every word rides a wide, tilted oval"
+   },
+   {
+    "title": "Fly Through 2",
+    "caption": "Words fly in from a vanishing point"
+   },
+   {
+    "title": "Spiral",
+    "caption": "Words orbit a ring in 3D"
+   },
+   {
+    "title": "Plunge",
+    "caption": "One word, camera zooms through"
+   },
+   {
+    "title": "Tideline",
+    "caption": "Words ride a glowing wave"
+   },
+   {
+    "title": "Polaris",
+    "caption": "Every word a star in a thin star-map"
+   },
+   {
+    "title": "Globe",
+    "caption": "Words orbit a glass sphere"
+   }
+  ],
+  "glowStyleTiles": [
+   {
+    "title": "Rim",
+    "caption": "A line of light round the whole screen"
+   },
+   {
+    "title": "Edges",
+    "caption": "Light along every edge"
+   },
+   {
+    "title": "Corners",
+    "caption": "Out of the four corners"
+   },
+   {
+    "title": "Sides",
+    "caption": "Left and right only"
+   }
+  ]
+ }
+}

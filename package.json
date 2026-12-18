@@ -1,0 +1,44 @@
+{
+  "name": "spindle-win",
+  "version": "1.0.0",
+  "description": "Spindle for Windows: a music island for the taskbar",
+  "main": "app/dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.js",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win --x64",
+    "test": "node --test app/test/*.test.ts"
+  },
+  "build": {
+    "appId": "com.example.spindle.win",
+    "productName": "Spindle",
+    "directories": {
+      "output": "release",
+      "buildResources": "app/assets"
+    },
+    "files": [
+      "app/dist/**/*",
+      "app/assets/**/*",
+      "app/renderer/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "allowScripts": {
+    "electron": true
+  }
+}

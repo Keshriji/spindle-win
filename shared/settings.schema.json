@@ -1,0 +1,1721 @@
+{
+  "source": "Sources/Settings.swift (SettingsStore) + Sources/SettingsUI.swift (panes)",
+  "storage_prefix_macos": "s.",
+  "panes": [
+    {
+      "id": "nowPlaying",
+      "title": "Now Playing"
+    },
+    {
+      "id": "island",
+      "title": "Island"
+    },
+    {
+      "id": "lockScreen",
+      "title": "Lock Screen"
+    },
+    {
+      "id": "desktop",
+      "title": "Desktop"
+    },
+    {
+      "id": "lyrics",
+      "title": "Lyrics"
+    },
+    {
+      "id": "sound",
+      "title": "Sound"
+    },
+    {
+      "id": "beatGlow",
+      "title": "Beat Glow"
+    },
+    {
+      "id": "keys",
+      "title": "Keys"
+    },
+    {
+      "id": "headphones",
+      "title": "Headphones"
+    },
+    {
+      "id": "wallpapers",
+      "title": "Wallpapers"
+    },
+    {
+      "id": "faceUnlock",
+      "title": "Face Unlock"
+    },
+    {
+      "id": "general",
+      "title": "General"
+    }
+  ],
+  "settings": [
+    {
+      "name": "islandOn",
+      "type": "Bool",
+      "key": "islandOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "nowPlaying",
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "toastsOn",
+      "type": "Bool",
+      "key": "toastsOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "SpindleApp.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "edgeSlidersOn",
+      "type": "Bool",
+      "key": "edgeSlidersOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "sound",
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "widgetOn",
+      "type": "Bool",
+      "key": "widgetOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "nowPlaying",
+        "desktop",
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "desktopLyricsOn",
+      "type": "Bool",
+      "key": "desktopLyricsOn",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "desktop",
+        "lyrics",
+        "general"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "glowOn",
+      "type": "Bool",
+      "key": "glowOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "nowPlaying",
+        "beatGlow",
+        "general"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "lockLyricsOn",
+      "type": "Bool",
+      "key": "lockLyricsOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "nowPlaying",
+        "lockScreen",
+        "lyrics",
+        "general"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockLyrics.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "floatingIsland",
+      "type": "Bool",
+      "key": "floatingIsland",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "openOnClick",
+      "type": "Bool",
+      "key": "openOnClickV2",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "hideWhenIdle",
+      "type": "Bool",
+      "key": "hideWhenIdle",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "glassStyle",
+      "type": "Bool",
+      "key": "glassStyle",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "islandScale",
+      "type": "Double",
+      "key": "islandScale",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "animSpeed",
+      "type": "Double",
+      "key": "animSpeed",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricStyle",
+      "type": "Int",
+      "key": "lyricStyle",
+      "comment": "",
+      "default": 0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "starsOn",
+      "type": "Bool",
+      "key": "starsOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockRecordOn",
+      "type": "Bool",
+      "key": "lockRecordOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "widgetStyle",
+      "type": "Int",
+      "key": "widgetStyle",
+      "comment": "",
+      "default": 0,
+      "panes": [
+        "desktop"
+      ],
+      "used_in": [
+        "DesktopWidget.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "bigIsland",
+      "type": "Bool",
+      "key": "bigIsland",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "turntable",
+      "type": "Bool",
+      "key": "turntable",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "Animations.swift",
+        "DesktopWidget.swift",
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "clockFont",
+      "type": "Int",
+      "key": "clockFont",
+      "comment": "",
+      "default": 0,
+      "panes": [
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "ToolPages.swift"
+      ]
+    },
+    {
+      "name": "screenKeeper",
+      "type": "Bool",
+      "key": "screenKeeper",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "keySoundsOn",
+      "type": "Bool",
+      "key": "keySoundsOn",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "keys"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "KeySounds.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "keySoundSet",
+      "type": "Int",
+      "key": "keySoundSet",
+      "comment": "",
+      "default": 0,
+      "panes": [
+        "keys"
+      ],
+      "used_in": [
+        "KeySounds.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "keySoundVolume",
+      "type": "Double",
+      "key": "keySoundVolume",
+      "comment": "",
+      "default": 0.5,
+      "panes": [
+        "keys"
+      ],
+      "used_in": [
+        "KeySounds.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "eqOn",
+      "type": "Bool",
+      "key": "eqOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "sound"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "eqBars",
+      "type": "Int",
+      "key": "eqBars",
+      "comment": "",
+      "default": 5,
+      "panes": [
+        "sound"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsPreviews.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "eqStyle",
+      "type": "Int",
+      "key": "eqStyle",
+      "comment": "0 smooth bars, 1 pixel bars",
+      "default": 0,
+      "panes": [
+        "island",
+        "sound"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsPreviews.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "petChoice",
+      "type": "Int",
+      "key": "petChoice",
+      "comment": "0 cat, 1 brown bear, 2 panda, 3 polar bear, 4 all three",
+      "default": 0,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "gokuWarmup",
+      "type": "Bool",
+      "key": "gokuWarmup",
+      "comment": "Goku warms up while no music plays",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "PixelCat.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "catOn",
+      "type": "Bool",
+      "key": "catOn",
+      "comment": "pixel cat when nothing is playing",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "eqColorMode",
+      "type": "Int",
+      "key": "eqColorMode",
+      "comment": "0 white, 1 rainbow",
+      "default": 0,
+      "panes": [
+        "sound"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsPreviews.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "eqSensitivity",
+      "type": "Double",
+      "key": "eqSensitivity",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "sound"
+      ],
+      "used_in": [
+        "AudioLevel.swift",
+        "IslandView.swift",
+        "SettingsPreviews.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glassMaterial",
+      "type": "Int",
+      "key": "glassMaterial",
+      "comment": "",
+      "default": 0,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glassTint",
+      "type": "Double",
+      "key": "glassTint",
+      "comment": "",
+      "default": 0.3,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glassLiquid",
+      "type": "Bool",
+      "key": "glassLiquid",
+      "comment": "island glass: the Metal wallpaper refraction (Sources/IslandGlass.swift)",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandGlass.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glassFade",
+      "type": "Bool",
+      "key": "glassFade",
+      "comment": "island glass: black at the notch, clearing downwards",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "keepOpen",
+      "type": "Bool",
+      "key": "keepOpen",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "hapticsOn",
+      "type": "Bool",
+      "key": "hapticsOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "EdgeSlider.swift",
+        "IslandView.swift",
+        "OrbitGlowSettings.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockStage",
+      "type": "Int",
+      "key": "lockStage",
+      "comment": "0 record, 1 cover, 2 lyrics",
+      "default": 2,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockDim",
+      "type": "Double",
+      "key": "lockDim",
+      "comment": "",
+      "default": 0.6,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "FluidAlbumGradient.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift",
+        "WordBackdrop.swift"
+      ]
+    },
+    {
+      "name": "lockRecordSize",
+      "type": "Double",
+      "key": "lockRecordSize",
+      "comment": "",
+      "default": 160.0,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockTitleOn",
+      "type": "Bool",
+      "key": "lockTitleOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockNextLineOn",
+      "type": "Bool",
+      "key": "lockNextLineOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "constellationBehind",
+      "type": "Bool",
+      "key": "constellationBehind",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockClockOn",
+      "type": "Bool",
+      "key": "lockClockOn",
+      "comment": "the liquid-glass clock widget beside the lyrics",
+      "default": true,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockControlsOn",
+      "type": "Bool",
+      "key": "lockControlsOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockSoundsOn",
+      "type": "Bool",
+      "key": "lockSoundsOn",
+      "comment": "",
+      "default": true,
+      "panes": [],
+      "used_in": []
+    },
+    {
+      "name": "lockCardOnMist",
+      "type": "Bool",
+      "key": "lockCardOnMist",
+      "comment": "card over the Mist style",
+      "default": false,
+      "panes": [],
+      "used_in": []
+    },
+    {
+      "name": "mistFog",
+      "type": "Double",
+      "key": "mistFog",
+      "comment": "how much fog the Mist style shows",
+      "default": 0.5,
+      "panes": [],
+      "used_in": [
+        "LockScreen.swift"
+      ]
+    },
+    {
+      "name": "mistCamera",
+      "type": "Double",
+      "key": "mistCameraV2",
+      "comment": "how strongly the Mist camera follows the words",
+      "default": 0.5,
+      "panes": [],
+      "used_in": [
+        "LockMist.swift"
+      ]
+    },
+    {
+      "name": "mistWeight",
+      "type": "Double",
+      "key": "mistWeight",
+      "comment": "Mist word weight, AppKit scale (0.56 heavy, 0.62 black)",
+      "default": 0.59,
+      "panes": [],
+      "used_in": [
+        "LockMist.swift"
+      ]
+    },
+    {
+      "name": "lockCardOnLens",
+      "type": "Bool",
+      "key": "lockCardOnLens",
+      "comment": "card over the Lens style",
+      "default": false,
+      "panes": [],
+      "used_in": []
+    },
+    {
+      "name": "lensFog",
+      "type": "Double",
+      "key": "lensFog",
+      "comment": "how much fog the Lens style shows",
+      "default": 0.7,
+      "panes": [],
+      "used_in": [
+        "LockLens.swift"
+      ]
+    },
+    {
+      "name": "lensWeight",
+      "type": "Double",
+      "key": "lensWeight",
+      "comment": "Lens word weight, AppKit scale",
+      "default": 0.6,
+      "panes": [],
+      "used_in": [
+        "LockLens.swift"
+      ]
+    },
+    {
+      "name": "lensShake",
+      "type": "Double",
+      "key": "lensShake",
+      "comment": "Lens text shake: how hard a new word wobbles as it lands (1 = measured)",
+      "default": 1.0,
+      "panes": [],
+      "used_in": [
+        "LockLens.swift"
+      ]
+    },
+    {
+      "name": "lockCardOnWeb",
+      "type": "Bool",
+      "key": "lockCardOnWeb",
+      "comment": "card over the Web style",
+      "default": false,
+      "panes": [],
+      "used_in": []
+    },
+    {
+      "name": "webFlow",
+      "type": "Double",
+      "key": "webFlow",
+      "comment": "how fast the Web backdrop's colour drifts (1 = slow, as in the preview)",
+      "default": 1.0,
+      "panes": [],
+      "used_in": [
+        "LockWeb.swift",
+        "WebMetal.swift"
+      ]
+    },
+    {
+      "name": "lockGlass",
+      "type": "Int",
+      "key": "lockGlass",
+      "comment": "0 liquid, 1 clear, 2 off",
+      "default": 0,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lensBend",
+      "type": "Double",
+      "key": "lensBend",
+      "comment": "how much the lens bends the lines beside it",
+      "default": 0.5,
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "chromeShake",
+      "type": "Double",
+      "key": "chromeShake",
+      "comment": "Chrome: letter shake as words land (1 = the reference)",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "chromeShine",
+      "type": "Double",
+      "key": "chromeShine",
+      "comment": "Chrome: strength of the highlights",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "chromeSparkles",
+      "type": "Double",
+      "key": "chromeSparkles",
+      "comment": "Chrome: how often glints appear (0 = never)",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "chromeFace",
+      "type": "Int",
+      "key": "chromeFace",
+      "comment": "Chrome: 0 rounded heavy, 1 Cooper Black if installed",
+      "default": 0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyBlur",
+      "type": "Double",
+      "key": "flyBlur",
+      "comment": "Fly Through 2: motion blur strength",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyGlow",
+      "type": "Double",
+      "key": "flyGlow",
+      "comment": "Fly Through 2: glow strength",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyWeight",
+      "type": "Double",
+      "key": "flyWeight",
+      "comment": "Fly Through 2: word weight, AppKit scale",
+      "default": 0.58,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyCamera",
+      "type": "Double",
+      "key": "flyCamera",
+      "comment": "Fly Through 2: how far the camera pushes into the front word",
+      "default": 1.0,
+      "panes": [],
+      "used_in": [
+        "FlyThrough2View.swift"
+      ]
+    },
+    {
+      "name": "flyParticles",
+      "type": "Bool",
+      "key": "flyParticles",
+      "comment": "Fly Through 2: dust and star streaks",
+      "default": false,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyTint",
+      "type": "Bool",
+      "key": "flyTint",
+      "comment": "Fly Through 2: tint words with the cover colour",
+      "default": false,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyFrame",
+      "type": "Bool",
+      "key": "flyFrame",
+      "comment": "Fly Through 2: thin lit frame round the screen",
+      "default": true,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "flyClock",
+      "type": "Bool",
+      "key": "flyClock",
+      "comment": "Fly Through 2: date, clock and track at the top",
+      "default": true,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FlyThrough2View.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "spiralFrame",
+      "type": "Bool",
+      "key": "spiralFrame",
+      "comment": "Spiral: the display outline with the notch",
+      "default": true,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "spiralBlur",
+      "type": "Double",
+      "key": "spiralBlur",
+      "comment": "Spiral: motion blur on moving words (0 = none)",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "wellBlur",
+      "type": "Double",
+      "key": "wellBlur",
+      "comment": "Plunge: motion and zoom blur (0 = none)",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "wellCamera",
+      "type": "Double",
+      "key": "wellCamera",
+      "comment": "Plunge: camera punch-in, pull-back and drift (0 = none)",
+      "default": 1.0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "wellFace",
+      "type": "Int",
+      "key": "wellFace",
+      "comment": "Plunge: 0 system bold, 1 rounded heavy",
+      "default": 0,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "globeSize",
+      "type": "Double",
+      "key": "globeSize",
+      "comment": "Globe: sphere radius as a share of the screen height",
+      "default": 0.44,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "globeOutline",
+      "type": "Bool",
+      "key": "globeOutline",
+      "comment": "Globe: the thin lit glass edge",
+      "default": true,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "globeAlbumColour",
+      "type": "Bool",
+      "key": "globeAlbumColour",
+      "comment": "Globe: colours from the album cover",
+      "default": true,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricBgStyle",
+      "type": "Int",
+      "key": "lyricBgStyle",
+      "comment": "0 classic (each style's own backdrop), 1 fluid, 2 direct (the cover, untouched)",
+      "default": 1,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FluidAlbumGradient.swift",
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "fluidBlur",
+      "type": "Double",
+      "key": "fluidBlur",
+      "comment": "fluid background: how soft the cover's own colour is, 0 sharp to 1 fully blurred",
+      "default": 0.2,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "FluidAlbumGradient.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricBackground",
+      "type": "Int",
+      "key": "lyricBackground",
+      "comment": "0 dark, 1 album blur",
+      "default": 1,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricScatter",
+      "type": "Double",
+      "key": "lyricScatter",
+      "comment": "",
+      "default": 0.3,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricOffset",
+      "type": "Double",
+      "key": "lyricOffset",
+      "comment": "seconds the lyrics run early",
+      "default": 0.35,
+      "panes": [
+        "lyrics"
+      ],
+      "used_in": [
+        "LockEffects.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricColorMode",
+      "type": "Int",
+      "key": "lyricColorMode",
+      "comment": "0 white, 1 album, 2 custom",
+      "default": 1,
+      "panes": [
+        "desktop",
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "backdropBlur",
+      "type": "Double",
+      "key": "backdropBlur",
+      "comment": "how far the cover blurs",
+      "default": 0.55,
+      "panes": [],
+      "used_in": [
+        "WordBackdrop.swift"
+      ]
+    },
+    {
+      "name": "backdropMotion",
+      "type": "Double",
+      "key": "backdropMotion",
+      "comment": "how far its slow drift smears",
+      "default": 0.6,
+      "panes": [],
+      "used_in": [
+        "WordBackdrop.swift"
+      ]
+    },
+    {
+      "name": "backdropRipple",
+      "type": "Double",
+      "key": "backdropRipple",
+      "comment": "how strong the slow ripples are",
+      "default": 0.7,
+      "panes": [],
+      "used_in": [
+        "WordBackdrop.swift"
+      ]
+    },
+    {
+      "name": "lyricR",
+      "type": "Double",
+      "key": "lyricR",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "desktop",
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricG",
+      "type": "Double",
+      "key": "lyricG",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "desktop",
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lyricB",
+      "type": "Double",
+      "key": "lyricB",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "desktop",
+        "lyrics"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowOnlyWhilePlaying",
+      "type": "Bool",
+      "key": "glowOnlyWhilePlaying",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowColorMode",
+      "type": "Int",
+      "key": "glowColorMode",
+      "comment": "0 album, 1 custom, 2 rainbow",
+      "default": 0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowR",
+      "type": "Double",
+      "key": "glowR",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowG",
+      "type": "Double",
+      "key": "glowG",
+      "comment": "",
+      "default": 0.4,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowB",
+      "type": "Double",
+      "key": "glowB",
+      "comment": "",
+      "default": 0.3,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowStyle",
+      "type": "Int",
+      "key": "glowStyle",
+      "comment": "0 rim, 1 edges, 2 corners, 3 sides",
+      "default": 0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowMotion",
+      "type": "Int",
+      "key": "glowMotion",
+      "comment": "0 to the beat, 1 steady",
+      "default": 0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowOnLock",
+      "type": "Bool",
+      "key": "glowOnLock",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockScreen.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowIntensity",
+      "type": "Double",
+      "key": "glowIntensity",
+      "comment": "",
+      "default": 1.0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowThickness",
+      "type": "Double",
+      "key": "glowThickness",
+      "comment": "",
+      "default": 6.0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowBlur",
+      "type": "Double",
+      "key": "glowBlur",
+      "comment": "",
+      "default": 12.0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "glowBPM",
+      "type": "Double",
+      "key": "glowBPM",
+      "comment": "",
+      "default": 100.0,
+      "panes": [
+        "beatGlow"
+      ],
+      "used_in": [
+        "Extras.swift",
+        "LockEffects.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "faceLockOn",
+      "type": "Bool",
+      "key": "faceLockOn",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "faceUnlock"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "fahrenheit",
+      "type": "Bool",
+      "key": "fahrenheit",
+      "comment": "",
+      "default": false,
+      "panes": [
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "showMenuIcon",
+      "type": "Bool",
+      "key": "showMenuIcon",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "SpindleApp.swift"
+      ]
+    },
+    {
+      "name": "browsersOn",
+      "type": "Bool",
+      "key": "browsersOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "nowPlaying"
+      ],
+      "used_in": [
+        "NowPlaying.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "toastHeadphones",
+      "type": "Bool",
+      "key": "toastHeadphones",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island",
+        "headphones"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "toastCharging",
+      "type": "Bool",
+      "key": "toastCharging",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "toastFocus",
+      "type": "Bool",
+      "key": "toastFocus",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "toastVolume",
+      "type": "Bool",
+      "key": "toastVolume",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "lockSoundLock",
+      "type": "Bool",
+      "key": "lockSoundLock",
+      "comment": "",
+      "default": true,
+      "default_note": "falls back to the legacy lockSoundsOn value (default true)",
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "lockSoundUnlock",
+      "type": "Bool",
+      "key": "lockSoundUnlock",
+      "comment": "",
+      "default": true,
+      "default_note": "falls back to the legacy lockSoundsOn value (default true)",
+      "panes": [
+        "lockScreen"
+      ],
+      "used_in": [
+        "LockLyrics.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "islandHeartOn",
+      "type": "Bool",
+      "key": "islandHeartOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "IslandView.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "headphoneIcon",
+      "type": "Int",
+      "key": "headphoneIcon",
+      "comment": "",
+      "default": 0,
+      "panes": [
+        "headphones"
+      ],
+      "used_in": [
+        "Animations.swift",
+        "SettingsUI.swift"
+      ]
+    },
+    {
+      "name": "trialNoticeOn",
+      "type": "Bool",
+      "key": "trialNoticeOn",
+      "comment": "",
+      "default": true,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "trialNoticeSeconds",
+      "type": "Double",
+      "key": "trialNoticeSeconds",
+      "comment": "",
+      "default": 5.0,
+      "panes": [
+        "island"
+      ],
+      "used_in": [
+        "SettingsUI.swift",
+        "Status.swift"
+      ]
+    },
+    {
+      "name": "railHidden",
+      "type": "[String]",
+      "key": "railHidden",
+      "comment": "",
+      "default": [],
+      "panes": [],
+      "used_in": []
+    },
+    {
+      "name": "launchAtLogin",
+      "type": "Bool",
+      "key": null,
+      "comment": "Registered with the OS login items (macOS SMAppService); not stored in UserDefaults",
+      "default": false,
+      "panes": [
+        "general"
+      ],
+      "used_in": [
+        "SettingsUI.swift"
+      ]
+    }
+  ]
+}

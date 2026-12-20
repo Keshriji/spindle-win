@@ -97,7 +97,7 @@ function frame(now: number): void {
   if (t?.artworkURL !== lastArt) { lastArt = t?.artworkURL; const u2 = t?.artworkURL ? `url("${t.artworkURL}")` : 'none'; bdImg.style.backgroundImage = bdDirect.style.backgroundImage = coverImg.style.backgroundImage = u2; disc.setArt(t?.artworkURL ?? null); }
 
   // clock
-  const showClock = S.lockClockOn && !(lyricsMode && S.lyricStyle === 10 && S.flyClock);
+  const showClock = S.lockClockOn;
   clock.style.display = showClock ? 'block' : 'none';
   css(clock, { left: W / 2, top: H * 0.17 });
   const c = clockFmt();

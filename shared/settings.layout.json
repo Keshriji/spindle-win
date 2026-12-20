@@ -1,0 +1,2232 @@
+{
+ "panes": [
+  {
+   "id": "nowPlaying",
+   "title": "Now Playing",
+   "icon": "music",
+   "section": "top",
+   "keywords": "music spotify apple music chrome edge browser player cover"
+  },
+  {
+   "id": "island",
+   "title": "Island",
+   "icon": "capsule",
+   "section": "features",
+   "keywords": "notch island shape floating glass hover click dashboard pages weather calendar timer notes tasks popups volume brightness charging focus"
+  },
+  {
+   "id": "lockScreen",
+   "title": "Lock Screen",
+   "icon": "lock",
+   "section": "features",
+   "keywords": "lock screen record cover card controls darkening title vinyl lens preview shortcut"
+  },
+  {
+   "id": "desktop",
+   "title": "Desktop",
+   "icon": "window",
+   "section": "features",
+   "keywords": "desktop widget turntable sleeve aura lyrics card"
+  },
+  {
+   "id": "lyrics",
+   "title": "Lyrics",
+   "icon": "quote",
+   "section": "features",
+   "keywords": "lyrics constellation big words lens web spider chrome silver metal spiral orbit ring frame shake terminal aura colour color background timing"
+  },
+  {
+   "id": "sound",
+   "title": "Sound",
+   "icon": "speaker",
+   "section": "features",
+   "keywords": "equalizer bars volume brightness edge sound"
+  },
+  {
+   "id": "beatGlow",
+   "title": "Beat Glow",
+   "icon": "light",
+   "section": "features",
+   "keywords": "beat glow rim edges corners sides light thickness brightness motion colour lock"
+  },
+  {
+   "id": "keys",
+   "title": "Keys",
+   "icon": "keyboard",
+   "section": "features",
+   "keywords": "keys typing key sounds keyboard click"
+  },
+  {
+   "id": "headphones",
+   "title": "Headphones",
+   "icon": "headphones",
+   "section": "features",
+   "keywords": "headphones airpods battery bluetooth popup"
+  },
+  {
+   "id": "wallpapers",
+   "title": "Wallpapers",
+   "icon": "photo",
+   "section": "bottom",
+   "keywords": "wallpaper background paint"
+  },
+  {
+   "id": "faceUnlock",
+   "title": "Face Unlock",
+   "icon": "face",
+   "section": "bottom",
+   "keywords": "face unlock camera private tabs"
+  },
+  {
+   "id": "general",
+   "title": "General",
+   "icon": "gear",
+   "section": "bottom",
+   "keywords": "general login startup tray icon units fahrenheit clock sleep awake permissions camera location about"
+  }
+ ],
+ "layout": {
+  "nowPlaying": [
+   {
+    "title": "Players",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "info",
+      "label": "Spotify and Apple Music",
+      "caption": "Read and controlled through the Windows media controls",
+      "value": "Always on",
+      "dynamic": false,
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Videos in the browser",
+      "caption": "Safari, Chrome, Brave and Edge: YouTube, Spotify Web, SoundCloud and more",
+      "binding": "browsersOn",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Player control",
+    "footer": "Spindle reads Spotify, Apple Music and other desktop players through the Windows media controls. If play, pause, skip or the progress bar do nothing for a player, that player does not offer them to Windows.",
+    "conditions": [],
+    "items": []
+   },
+   {
+    "title": "Browser extension",
+    "footer": "Install the Spindle extension once and Chrome, Brave, Edge and Firefox tell Spindle exactly what is playing, with no browser switches to turn on. Chrome, Brave and Edge: open chrome://extensions (edge://extensions in Edge), turn on Developer mode, choose Load unpacked, and pick the folder this button opens.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "button",
+      "label": "Show the extension folder",
+      "caption": "Load this into Chrome, Brave or Edge",
+      "value": null,
+      "dynamic": true,
+      "conditions": [],
+      "implemented": true,
+      "action": "extension.reveal"
+     }
+    ]
+   }
+  ],
+  "island": [
+   {
+    "title": "Preview",
+    "footer": "Your island with the current settings: shape, size, background, cover or record, and the heart.",
+    "conditions": [],
+    "items": []
+   },
+   {
+    "title": "Size",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "bigIsland",
+      "mode": "bool_as_index",
+      "options": [
+       {
+        "title": "Compact",
+        "caption": "The player, nothing more"
+       },
+       {
+        "title": "Big",
+        "caption": "Music, mirror and weather together"
+       }
+      ],
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Shape",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "floatingIsland",
+      "mode": "bool_as_index",
+      "options": [
+       {
+        "title": "Classic",
+        "caption": "Round the notch, from the top edge"
+       },
+       {
+        "title": "Floating",
+        "caption": "An oval under the top edge"
+       }
+      ],
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "Open",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "chips",
+      "label": "Open with",
+      "options": [
+       "Hover",
+       "Click"
+      ],
+      "binding": "openOnClick",
+      "mode": "bool_as_index",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Haptic feedback",
+      "caption": "A soft tap on the trackpad when the island opens",
+      "binding": "hapticsOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Wide dashboard straight away",
+      "caption": "Music, mirror and weather together",
+      "binding": "bigIsland",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Fade out when nothing is playing",
+      "caption": null,
+      "binding": "hideWhenIdle",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Keep it open",
+      "caption": "It will not close when you move away",
+      "binding": "keepOpen",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Music bars and pixel pet",
+    "footer": "The pet sits where the record sits. \"All 3 bears\" is a brown bear, a panda and a polar bear walking as one stack.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "chips",
+      "label": "Bars style",
+      "options": [
+       "Smooth",
+       "Pixel"
+      ],
+      "binding": "eqStyle",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Pixel pet when nothing is playing",
+      "caption": "Sleeps with no player open, walks when music stops, peeks every 10 s while it plays",
+      "binding": "catOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Pet",
+      "options": [
+       "Cat",
+       "Brown bear",
+       "Panda",
+       "Polar bear",
+       "All 3 bears",
+       "Goku"
+      ],
+      "binding": "petChoice",
+      "mode": "direct",
+      "conditions": [
+       {
+        "key": "catOn",
+        "op": "truthy"
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Goku warms up when the music stops",
+      "caption": "Your warm-up clip loops in the island while nothing plays. While music plays, your attack clip flies in from the left edge every 10 s.",
+      "binding": "gokuWarmup",
+      "conditions": [
+       {
+        "key": "catOn",
+        "op": "truthy"
+       },
+       {
+        "key": "petChoice",
+        "op": "==",
+        "value": 5
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Look",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "glassStyle",
+      "mode": "bool_as_index",
+      "options": [
+       {
+        "title": "Black",
+        "caption": "Deep black, clean edges"
+       },
+       {
+        "title": "Glass",
+        "caption": "Translucent, with a bright rim"
+       }
+      ],
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Frost",
+      "options": [
+       "Light",
+       "Medium",
+       "Heavy",
+       "Solid"
+      ],
+      "binding": "glassMaterial",
+      "mode": "direct",
+      "conditions": [
+       {
+        "key": "glassStyle",
+        "op": "truthy"
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Darkness",
+      "binding": "glassTint",
+      "min": 0.0,
+      "max": 0.8,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "glassStyle",
+        "op": "truthy"
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Fade from the notch",
+      "caption": "Black at the notch, clearing to frosted glass below",
+      "binding": "glassFade",
+      "conditions": [
+       {
+        "key": "glassStyle",
+        "op": "truthy"
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Liquid glass",
+      "caption": "A Metal shader: crystal clear at the bottom, with a bright rim and a soft glow inside it",
+      "binding": "glassLiquid",
+      "conditions": [
+       {
+        "key": "glassStyle",
+        "op": "truthy"
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "turntable",
+      "mode": "bool_as_index",
+      "options": [
+       {
+        "title": "Cover",
+        "caption": "The album picture"
+       },
+       {
+        "title": "Vinyl",
+        "caption": "A small record turning"
+       }
+      ],
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Left button",
+      "options": [
+       "Heart",
+       "Disabled"
+      ],
+      "binding": "islandHeartOn",
+      "mode": "invert",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Size",
+      "binding": "islandScale",
+      "min": 0.8,
+      "max": 1.3,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Animation speed",
+      "binding": "animSpeed",
+      "min": 0.6,
+      "max": 2.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "Pages",
+    "footer": "The icons down the right edge of the wide dashboard.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "rail",
+      "label": "Weather",
+      "railKey": "weather",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Calendar",
+      "railKey": "calendar",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Timer",
+      "railKey": "clock",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Tasks",
+      "railKey": "tasks",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Notes",
+      "railKey": "notes",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Clipboard",
+      "railKey": "clipboard",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Headphones",
+      "railKey": "status",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Listening diary",
+      "railKey": "diary",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Typing speed",
+      "railKey": "typing",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Wallpapers",
+      "railKey": "wallpapers",
+      "implemented": false,
+      "conditions": []
+     },
+     {
+      "kind": "rail",
+      "label": "Mini apps",
+      "railKey": "mini",
+      "implemented": false,
+      "conditions": []
+     }
+    ]
+   },
+   {
+    "title": "Moments",
+    "footer": "Little pop-ups that slide out either side of the notch.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Pop-ups",
+      "caption": "The master switch for the ones below",
+      "binding": "toastsOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Volume and brightness",
+      "caption": null,
+      "binding": "toastVolume",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Charging",
+      "caption": null,
+      "binding": "toastCharging",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Focus",
+      "caption": null,
+      "binding": "toastFocus",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Headphones",
+      "caption": null,
+      "binding": "toastHeadphones",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Trial",
+    "footer": "While the free days last, a small note such as \"2 DAYS TRIAL LEFT\" slides out of the notch. It waits for other pop-ups and for the island to be closed. Click it for the exact end date.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Trial countdown in the notch",
+      "caption": null,
+      "binding": "trialNoticeOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Stays for (seconds)",
+      "binding": "trialNoticeSeconds",
+      "min": 2.0,
+      "max": 15.0,
+      "format": "%.0f",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   }
+  ],
+  "lockScreen": [
+   {
+    "title": "Preview",
+    "footer": "The real lock screen, live. Every switch below changes it here at once. Pick which stage to look at.",
+    "conditions": [],
+    "items": []
+   },
+   {
+    "title": "Sounds",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Lock sound",
+      "caption": "Plays the system sound Tink",
+      "binding": "lockSoundLock",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Unlock sound",
+      "caption": "Plays the system sound Pop",
+      "binding": "lockSoundUnlock",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Lock screen",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Lock screen mode",
+      "caption": "Record, cover and lyrics full screen, turned on with the shortcut",
+      "binding": "lockLyricsOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "shortcut",
+      "label": "Shortcut",
+      "caption": "Press it again, or Esc, to leave",
+      "implemented": true,
+      "conditions": []
+     },
+     {
+      "kind": "chips",
+      "label": "Starts with",
+      "options": [
+       "Record",
+       "Cover",
+       "Lyrics"
+      ],
+      "binding": "lockStage",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Play, pause and skip in the card",
+      "caption": null,
+      "binding": "lockControlsOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Clock with the lyrics",
+      "caption": "The date and time in glass, where the system clock sits",
+      "binding": "lockClockOn",
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "Look",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Small record in cover and lyrics",
+      "caption": null,
+      "binding": "lockRecordOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Record size",
+      "binding": "lockRecordSize",
+      "min": 100.0,
+      "max": 240.0,
+      "format": "%.0f",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Screen darkening",
+      "binding": "lockDim",
+      "min": 0.0,
+      "max": 1.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Song title and artist",
+      "caption": null,
+      "binding": "lockTitleOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Next line",
+      "caption": null,
+      "binding": "lockNextLineOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Glass",
+      "options": [
+       "Liquid",
+       "Frosted",
+       "Dark"
+      ],
+      "binding": "lockGlass",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Lens bend",
+      "binding": "lensBend",
+      "min": 0.0,
+      "max": 1.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Try it",
+    "footer": "The record turns under the clock. Click it to lift the cover, click the cover to fill the screen with lyrics, click the card to go back. Play a song first.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "button",
+      "label": "Preview for 10 seconds",
+      "conditions": [],
+      "implemented": true,
+      "action": "lock.preview"
+     }
+    ]
+   }
+  ],
+  "desktop": [
+   {
+    "title": "Widget",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Show the desktop widget",
+      "caption": "Click it to switch style, drag it to move it",
+      "binding": "widgetOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "widgetStyle",
+      "mode": "direct",
+      "options": [
+       {
+        "title": "Turntable",
+        "caption": "A record turning on a deck"
+       },
+       {
+        "title": "Record sleeve",
+        "caption": "The record slides out of its sleeve"
+       },
+       {
+        "title": "Aura",
+        "caption": "The cover as soft light"
+       }
+      ],
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Lyrics",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Lyrics on the desktop",
+      "caption": "A card in your chosen lyric style. Drag it anywhere",
+      "binding": "desktopLyricsOn",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   }
+  ],
+  "lyrics": [
+   {
+    "title": "Preview",
+    "footer": "Sample synced lyrics in the style, background and colours you choose. It uses the song that is playing for the cover.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "lyricStyle",
+      "mode": "direct",
+      "options": [
+       {
+        "title": "Constellation",
+        "caption": "Words join into a network"
+       },
+       {
+        "title": "Big Words",
+        "caption": "One huge word at a time"
+       },
+       {
+        "title": "Focus",
+        "caption": "The line in focus"
+       },
+       {
+        "title": "Terminal",
+        "caption": "Typed out in green"
+       },
+       {
+        "title": "Aura",
+        "caption": "A turning drum of words"
+       },
+       {
+        "title": "Mist",
+        "caption": "Sharp cover, drifting fog, words fly in"
+       },
+       {
+        "title": "Lens",
+        "caption": "Three words, glass-streak changes"
+       },
+       {
+        "title": "Web",
+        "caption": "A spider spins each line into a web"
+       },
+       {
+        "title": "Chrome",
+        "caption": "Inflated liquid-chrome words"
+       },
+       {
+        "title": "Orbit",
+        "caption": "Every word rides a wide, tilted oval"
+       },
+       {
+        "title": "Fly Through 2",
+        "caption": "Words fly in from a vanishing point"
+       },
+       {
+        "title": "Spiral",
+        "caption": "Words orbit a ring in 3D"
+       },
+       {
+        "title": "Plunge",
+        "caption": "One word, camera zooms through"
+       },
+       {
+        "title": "Tideline",
+        "caption": "Words ride a glowing wave"
+       },
+       {
+        "title": "Polaris",
+        "caption": "Every word a star in a thin star-map"
+       },
+       {
+        "title": "Globe",
+        "caption": "Words orbit a glass sphere"
+       }
+      ],
+      "conditions": [],
+      "implemented": false,
+      "enabledOptions": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Chrome",
+    "footer": "Shake is how hard letters wobble as a word lands (1 matches the reference). Shine is the strength of the highlights. Glints are the rare four-point twinkles. Cooper Black is used only if it is installed.",
+    "conditions": [
+     {
+      "key": "lyricStyle",
+      "op": "==",
+      "value": 8
+     }
+    ],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Letter shake",
+      "binding": "chromeShake",
+      "min": 0.0,
+      "max": 1.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 8
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Shine",
+      "binding": "chromeShine",
+      "min": 0.4,
+      "max": 1.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 8
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Glints",
+      "binding": "chromeSparkles",
+      "min": 0.0,
+      "max": 1.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 8
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Letterforms",
+      "options": [
+       "Rounded",
+       "Cooper Black"
+      ],
+      "binding": "chromeFace",
+      "mode": "direct",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 8
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Globe",
+    "footer": "The globe is drawn over the lyrics background chosen above. Its colours come from the album cover.",
+    "conditions": [
+     {
+      "key": "lyricStyle",
+      "op": "==",
+      "value": 15
+     }
+    ],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Globe size",
+      "binding": "globeSize",
+      "min": 0.3,
+      "max": 0.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 15
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Thin glass edge",
+      "caption": null,
+      "binding": "globeOutline",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 15
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Colours from the album cover",
+      "caption": null,
+      "binding": "globeAlbumColour",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 15
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Plunge",
+    "footer": "Motion blur is the smear and zoom streaks as words change (0 turns it off). Camera is the punch-in, pull-back and slow drift. System bold matches the reference; Rounded heavy is softer. The words are drawn over the background you chose above.",
+    "conditions": [
+     {
+      "key": "lyricStyle",
+      "op": "==",
+      "value": 12
+     }
+    ],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Motion blur",
+      "binding": "wellBlur",
+      "min": 0.0,
+      "max": 1.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 12
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Camera",
+      "binding": "wellCamera",
+      "min": 0.0,
+      "max": 1.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 12
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Letterforms",
+      "options": [
+       "System bold",
+       "Rounded heavy"
+      ],
+      "binding": "wellFace",
+      "mode": "direct",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 12
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Spiral",
+    "footer": "Motion blur is how much moving words smear along their path (0 turns it off). The frame is the thin glowing display outline.",
+    "conditions": [
+     {
+      "key": "lyricStyle",
+      "op": "==",
+      "value": 11
+     }
+    ],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Motion blur",
+      "binding": "spiralBlur",
+      "min": 0.0,
+      "max": 1.5,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 11
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Display frame",
+      "caption": null,
+      "binding": "spiralFrame",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 11
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Fly Through 2",
+    "footer": "Motion blur and glow strength. Particles are the dust and star streaks.",
+    "conditions": [
+     {
+      "key": "lyricStyle",
+      "op": "==",
+      "value": 10
+     }
+    ],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Motion blur",
+      "binding": "flyBlur",
+      "min": 0.0,
+      "max": 2.0,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Glow",
+      "binding": "flyGlow",
+      "min": 0.0,
+      "max": 2.0,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Word weight",
+      "binding": "flyWeight",
+      "min": 0.5,
+      "max": 0.65,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Particles",
+      "caption": null,
+      "binding": "flyParticles",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Tint with cover colour",
+      "caption": null,
+      "binding": "flyTint",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Lit frame",
+      "caption": null,
+      "binding": "flyFrame",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Clock and track",
+      "caption": null,
+      "binding": "flyClock",
+      "conditions": [
+       {
+        "key": "lyricStyle",
+        "op": "==",
+        "value": 10
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Where",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Open when locked",
+      "caption": null,
+      "binding": "lockLyricsOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "On the desktop",
+      "caption": null,
+      "binding": "desktopLyricsOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Keep the screen on while lyrics play",
+      "caption": null,
+      "binding": "screenKeeper",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Colour",
+    "footer": "White, the album's colour, one of your own, or a different colour for every word.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "colour",
+      "label": "Custom colour",
+      "binding": "lyricR",
+      "bindings": [
+       "lyricR",
+       "lyricG",
+       "lyricB"
+      ],
+      "conditions": [
+       {
+        "key": "lyricColorMode",
+        "op": "==",
+        "value": 2
+       }
+      ],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Style",
+      "options": [
+       "Classic",
+       "Fluid",
+       "Direct",
+       "White",
+       "Black"
+      ],
+      "binding": "lyricBgStyle",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Blur",
+      "binding": "fluidBlur",
+      "min": 0.0,
+      "max": 1.0,
+      "format": "%.2f",
+      "conditions": [
+       {
+        "key": "lyricBgStyle",
+        "op": "==",
+        "value": 1
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Desktop card",
+      "options": [
+       "Dark",
+       "Album cover"
+      ],
+      "binding": "lyricBackground",
+      "mode": "direct",
+      "conditions": [
+       {
+        "key": "lyricBgStyle",
+        "op": "==",
+        "value": 0
+       }
+      ],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Constellation behind Aura and Big Words",
+      "caption": null,
+      "binding": "constellationBehind",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Twinkling stars",
+      "caption": null,
+      "binding": "starsOn",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Timing",
+    "footer": "Lyrics come from LRCLIB when a synced version exists.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Seconds early",
+      "binding": "lyricOffset",
+      "min": -2.0,
+      "max": 2.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Scatter (desktop card)",
+      "binding": "lyricScatter",
+      "min": 0.0,
+      "max": 1.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   }
+  ],
+  "sound": [
+   {
+    "title": "Preview",
+    "footer": "",
+    "conditions": [],
+    "items": []
+   },
+   {
+    "title": "Equalizer",
+    "footer": "Moves with the real sound once Spindle can hear what your PC plays. Until then the bars play a gentle demo pattern.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Show the equalizer in the island",
+      "caption": null,
+      "binding": "eqOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Style",
+      "options": [
+       "Smooth",
+       "Pixel"
+      ],
+      "binding": "eqStyle",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "stepper",
+      "label": "Bars",
+      "binding": "eqBars",
+      "min": 3.0,
+      "max": 8.0,
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Colour",
+      "options": [
+       "White",
+       "Rainbow"
+      ],
+      "binding": "eqColorMode",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Sensitivity",
+      "binding": "eqSensitivity",
+      "min": 0.3,
+      "max": 3.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "Edge bars",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Volume and brightness on the screen edges",
+      "caption": "Hover a bar to widen it, drag to change",
+      "binding": "edgeSlidersOn",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   }
+  ],
+  "beatGlow": [
+   {
+    "title": "Preview",
+    "footer": "The real glow on a miniature screen. Style, thickness, brightness, softness, motion and colour all show here.",
+    "conditions": [],
+    "items": []
+   },
+   {
+    "title": "",
+    "footer": "Light on your screen, flicking to the beat.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Beat Glow",
+      "caption": null,
+      "binding": "glowOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Only while music is playing",
+      "caption": null,
+      "binding": "glowOnlyWhilePlaying",
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "Style",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "glowStyle",
+      "mode": "direct",
+      "options": [
+       {
+        "title": "Rim",
+        "caption": "A line of light round the whole screen"
+       },
+       {
+        "title": "Edges",
+        "caption": "Light along every edge"
+       },
+       {
+        "title": "Corners",
+        "caption": "Out of the four corners"
+       },
+       {
+        "title": "Sides",
+        "caption": "Left and right only"
+       }
+      ],
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "Light",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Thickness",
+      "binding": "glowThickness",
+      "min": 2.0,
+      "max": 24.0,
+      "format": "%.0f",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Brightness",
+      "binding": "glowIntensity",
+      "min": 0.2,
+      "max": 1.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Softness",
+      "binding": "glowBlur",
+      "min": 4.0,
+      "max": 40.0,
+      "format": "%.0f",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Motion",
+      "options": [
+       "To the beat",
+       "Steady"
+      ],
+      "binding": "glowMotion",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "slider",
+      "label": "Pulse (BPM)",
+      "binding": "glowBPM",
+      "min": 60.0,
+      "max": 180.0,
+      "format": "%.0f",
+      "conditions": [
+       {
+        "key": "glowMotion",
+        "op": "==",
+        "value": 1
+       }
+      ],
+      "implemented": true
+     },
+     {
+      "kind": "chips",
+      "label": "Colours",
+      "options": [
+       "From the album",
+       "My colour",
+       "Rainbow"
+      ],
+      "binding": "glowColorMode",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "colour",
+      "label": "My colour",
+      "binding": "glowR",
+      "bindings": [
+       "glowR",
+       "glowG",
+       "glowB"
+      ],
+      "conditions": [
+       {
+        "key": "glowColorMode",
+        "op": "==",
+        "value": 1
+       }
+      ],
+      "implemented": true
+     }
+    ]
+   },
+   {
+    "title": "",
+    "footer": "The light reacts to what plays on this PC. It only listens for the beat: nothing is recorded or sent anywhere.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "On the lock screen",
+      "caption": null,
+      "binding": "glowOnLock",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "button",
+      "label": "Reset Beat Glow",
+      "conditions": [],
+      "implemented": true,
+      "action": "glow.reset"
+     }
+    ]
+   }
+  ],
+  "keys": [
+   {
+    "title": "Key sounds",
+    "footer": "Spindle has to see key presses to click for them. Nothing you type is recorded or stored.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "A click on every key press",
+      "caption": "A click when a key goes down and a softer one when it comes up",
+      "binding": "keySoundsOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Set",
+      "options": [
+       "Office",
+       "Retro",
+       "Soft"
+      ],
+      "binding": "keySoundSet",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "slider",
+      "label": "Volume",
+      "binding": "keySoundVolume",
+      "min": 0.0,
+      "max": 1.0,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "button",
+      "label": "Play a test click",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   }
+  ],
+  "headphones": [
+   {
+    "title": "In the player",
+    "footer": "Which earbuds the island shows when your headphones connect. The battery levels come from Windows, and nothing shows unless they really are connected.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "tiles",
+      "label": "",
+      "binding": "headphoneIcon",
+      "mode": "direct",
+      "options": [
+       {
+        "title": "AirPods Pro",
+        "caption": "The stem and silicone tips"
+       },
+       {
+        "title": "AirPods",
+        "caption": "The classic open design"
+       }
+      ],
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Headphones",
+    "footer": "Battery for each earbud and the case shows in the island's Headphones page.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Pop-up when they connect",
+      "caption": null,
+      "binding": "toastHeadphones",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "rail",
+      "label": "Headphones page in the dashboard",
+      "caption": null,
+      "binding": null,
+      "conditions": [],
+      "implemented": false,
+      "railKey": "status"
+     }
+    ]
+   }
+  ],
+  "wallpapers": [],
+  "faceUnlock": [
+   {
+    "title": "",
+    "footer": "Turn it on to hide Tray, Notes, Tasks and Diary until the camera knows it is you. A convenience lock, not strong security: a photo of you might fool it. It does not unlock your PC. Touch ID or your password always works.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Lock private tabs until it's you",
+      "caption": null,
+      "binding": "faceLockOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "button",
+      "label": null,
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "button",
+      "label": "Remove my face data",
+      "conditions": [
+       {
+        "key": "face.enrolled",
+        "op": ">",
+        "value": 0,
+        "dynamic": true
+       }
+      ],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Strictness",
+    "footer": "Lower is stricter. The score shown while it looks for you tells you where to set this.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "slider",
+      "label": "Needs under",
+      "binding": "face.threshold",
+      "min": 0.2,
+      "max": 0.9,
+      "format": "%.2f",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   }
+  ],
+  "general": [
+   {
+    "title": "Show",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Dynamic island",
+      "caption": null,
+      "binding": "islandOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Lock screen lyrics",
+      "caption": null,
+      "binding": "lockLyricsOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Beat Glow",
+      "caption": null,
+      "binding": "glowOn",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Desktop widget",
+      "caption": null,
+      "binding": "widgetOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Lyrics on the desktop",
+      "caption": null,
+      "binding": "desktopLyricsOn",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "toggle",
+      "label": "Volume and brightness edge bars",
+      "caption": null,
+      "binding": "edgeSlidersOn",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Startup",
+    "footer": "If you hide the tray icon, open Spindle again from the Start menu to bring these settings back.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Open Spindle at login",
+      "caption": null,
+      "binding": "launchAtLogin",
+      "conditions": [],
+      "implemented": true
+     },
+     {
+      "kind": "toggle",
+      "label": "Tray icon",
+      "caption": null,
+      "binding": "showMenuIcon",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Units and clock",
+    "footer": "",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "toggle",
+      "label": "Temperature in \u00b0F",
+      "caption": null,
+      "binding": "fahrenheit",
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "chips",
+      "label": "Clock font",
+      "options": [
+       "Rounded",
+       "Serif",
+       "Mono"
+      ],
+      "binding": "clockFont",
+      "mode": "direct",
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "Permissions",
+    "footer": "Windows does not ask for audio capture: Spindle listens to what your PC plays and only for the beat, nothing is recorded or sent. Camera and location are controlled in Windows Settings, Privacy.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "link",
+      "label": "Camera",
+      "caption": "Mirror and Face Unlock",
+      "url": "ms-settings:privacy-webcam",
+      "implemented": true,
+      "conditions": []
+     },
+     {
+      "kind": "link",
+      "label": "Location",
+      "caption": "Weather. Without it your approximate city is used",
+      "url": "ms-settings:privacy-location",
+      "implemented": true,
+      "conditions": []
+     }
+    ]
+   },
+   {
+    "title": "Licence",
+    "footer": "The code is checked with the Spindle site, so it must be a real one. One code works on two PCs. To move it, turn it off on the old PC first. Turn off needs the internet; with no connection, Spindle keeps the last answer it got.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "info",
+      "label": "Spindle",
+      "caption": "",
+      "value": null,
+      "dynamic": true,
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "info",
+      "label": "Licence server",
+      "caption": "",
+      "value": null,
+      "dynamic": true,
+      "conditions": [],
+      "implemented": false
+     },
+     {
+      "kind": "info",
+      "label": "Code",
+      "caption": "Checked with the Spindle site",
+      "value": null,
+      "dynamic": true,
+      "conditions": [],
+      "implemented": false
+     }
+    ]
+   },
+   {
+    "title": "About",
+    "footer": "Spindle is an independent app and isn't affiliated with Spotify, Apple or Google. Weather: MET Norway. Lyrics: LRCLIB.",
+    "conditions": [],
+    "items": [
+     {
+      "kind": "info",
+      "label": "Version",
+      "caption": "",
+      "value": "@version",
+      "dynamic": false,
+      "conditions": [],
+      "implemented": true
+     }
+    ]
+   }
+  ]
+ },
+ "tile_sets": {
+  "lyricStyleTiles": [
+   {
+    "title": "Constellation",
+    "caption": "Words join into a network"
+   },
+   {
+    "title": "Big Words",
+    "caption": "One huge word at a time"
+   },
+   {
+    "title": "Focus",
+    "caption": "The line in focus"
+   },
+   {
+    "title": "Terminal",
+    "caption": "Typed out in green"
+   },
+   {
+    "title": "Aura",
+    "caption": "A turning drum of words"
+   },
+   {
+    "title": "Mist",
+    "caption": "Sharp cover, drifting fog, words fly in"
+   },
+   {
+    "title": "Lens",
+    "caption": "Three words, glass-streak changes"
+   },
+   {
+    "title": "Web",
+    "caption": "A spider spins each line into a web"
+   },
+   {
+    "title": "Chrome",
+    "caption": "Inflated liquid-chrome words"
+   },
+   {
+    "title": "Orbit",
+    "caption": "Every word rides a wide, tilted oval"
+   },
+   {
+    "title": "Fly Through 2",
+    "caption": "Words fly in from a vanishing point"
+   },
+   {
+    "title": "Spiral",
+    "caption": "Words orbit a ring in 3D"
+   },
+   {
+    "title": "Plunge",
+    "caption": "One word, camera zooms through"
+   },
+   {
+    "title": "Tideline",
+    "caption": "Words ride a glowing wave"
+   },
+   {
+    "title": "Polaris",
+    "caption": "Every word a star in a thin star-map"
+   },
+   {
+    "title": "Globe",
+    "caption": "Words orbit a glass sphere"
+   }
+  ],
+  "glowStyleTiles": [
+   {
+    "title": "Rim",
+    "caption": "A line of light round the whole screen"
+   },
+   {
+    "title": "Edges",
+    "caption": "Light along every edge"
+   },
+   {
+    "title": "Corners",
+    "caption": "Out of the four corners"
+   },
+   {
+    "title": "Sides",
+    "caption": "Left and right only"
+   }
+  ]
+ },
+ "implemented": [
+  "animSpeed",
+  "eqBars",
+  "eqColorMode",
+  "eqOn",
+  "eqSensitivity",
+  "floatingIsland",
+  "glowB",
+  "glowBPM",
+  "glowBlur",
+  "glowColorMode",
+  "glowG",
+  "glowIntensity",
+  "glowMotion",
+  "glowOn",
+  "glowOnLock",
+  "glowOnlyWhilePlaying",
+  "glowR",
+  "glowStyle",
+  "glowThickness",
+  "hideWhenIdle",
+  "islandOn",
+  "launchAtLogin",
+  "lockClockOn",
+  "lockControlsOn",
+  "lockDim",
+  "lockGlass",
+  "lockLyricsOn",
+  "lockNextLineOn",
+  "lockRecordOn",
+  "lockRecordSize",
+  "lockStage",
+  "lockTitleOn",
+  "lyricB",
+  "lyricBgStyle",
+  "lyricColorMode",
+  "lyricG",
+  "lyricOffset",
+  "lyricR",
+  "openOnClick",
+  "turntable"
+ ],
+ "changes": [
+  {
+   "where": "nowPlaying/Extension folder",
+   "from": "Load this into Chrome, Brave or Edge, or convert it for Safari",
+   "to": "Load this into Chrome, Brave or Edge (Safari does not exist on Windows)"
+  },
+  {
+   "where": "nowPlaying/Player control/footer",
+   "from": "macOS asks once whether Spindle may control Spotify and Music. If you said No, play, pause, skip and the progress bar all do nothing, and the prompt cannot come back: use Allow to open the Automation page in System Settings and switch Spindle on.",
+   "to": "Spindle reads Spotify, Apple Music and other desktop players through the Windows media controls. If play, pause, skip or the progress bar do nothing for a player, that player does not offer them to Windows."
+  },
+  {
+   "where": "nowPlaying/Browser extension/footer",
+   "from": "Install the Spindle extension once and Safari, Chrome, Brave, Edge and Firefox tell Spindle exactly what is playing, with no browser switches to turn on. Chrome, Brave and Edge: open chrome://extensions, turn on Developer mode, choose Load unpacked, and pick the folder this button opens. Safari: download Spindle-Safari-Extension.zip from the GitHub Releases page (latest-build), open the app inside, then turn the extension on in Safari Settings, Extensions.",
+   "to": "Install the Spindle extension once and Chrome, Brave, Edge and Firefox tell Spindle exactly what is playing, with no browser switches to turn on. Chrome, Brave and Edge: open chrome://extensions (edge://extensions in Edge), turn on Developer mode, choose Load unpacked, and pick the folder this button opens."
+  },
+  {
+   "where": "lockScreen/caption",
+   "from": "Record, cover and lyrics when the Mac locks",
+   "to": "Record, cover and lyrics when the PC locks"
+  },
+  {
+   "where": "sound/Equalizer/footer",
+   "from": "Moves with the real sound once macOS lets Spindle hear system audio. Until then the bars play a gentle demo pattern.",
+   "to": "Moves with the real sound once Spindle can hear what your PC plays. Until then the bars play a gentle demo pattern."
+  },
+  {
+   "where": "beatGlow//footer",
+   "from": "The light reacts to what plays on this Mac. It only listens for the beat: nothing is recorded or sent anywhere.",
+   "to": "The light reacts to what plays on this PC. It only listens for the beat: nothing is recorded or sent anywhere."
+  },
+  {
+   "where": "keys/Key sounds/footer",
+   "from": "Spindle has to see key presses to click for them, which macOS treats as Input Monitoring. Nothing you type is recorded or stored.",
+   "to": "Spindle has to see key presses to click for them. Nothing you type is recorded or stored."
+  },
+  {
+   "where": "headphones/In the player/footer",
+   "from": "Which earbuds the island shows when your headphones connect. The battery levels come from macOS, and nothing shows unless they really are connected.",
+   "to": "Which earbuds the island shows when your headphones connect. The battery levels come from Windows, and nothing shows unless they really are connected."
+  },
+  {
+   "where": "faceUnlock//footer",
+   "from": "Turn it on to hide Tray, Notes, Tasks and Diary until the camera knows it is you. A convenience lock, not strong security: a photo of you might fool it. It does not unlock your Mac. Touch ID or your password always works.",
+   "to": "Turn it on to hide Tray, Notes, Tasks and Diary until the camera knows it is you. A convenience lock, not strong security: a photo of you might fool it. It does not unlock your PC. Touch ID or your password always works."
+  },
+  {
+   "where": "general/label",
+   "from": "Menu bar icon",
+   "to": "Tray icon"
+  },
+  {
+   "where": "general/Startup/footer",
+   "from": "If you hide the menu bar icon, open Spindle again from Applications to bring these settings back.",
+   "to": "If you hide the tray icon, open Spindle again from the Start menu to bring these settings back."
+  },
+  {
+   "where": "general/Licence/footer",
+   "from": "The code is checked with the Spindle site, so it must be a real one. One code works on two Macs. To move it, turn it off on the old Mac first. Turn off needs the internet; with no connection, Spindle keeps the last answer it got.",
+   "to": "The code is checked with the Spindle site, so it must be a real one. One code works on two PCs. To move it, turn it off on the old PC first. Turn off needs the internet; with no connection, Spindle keeps the last answer it got."
+  },
+  {
+   "where": "lockScreen/lockLyricsOn",
+   "from": "Show on the lock screen / Record, cover and lyrics when the PC locks",
+   "to": "Lock screen mode / full screen, turned on with the shortcut (Windows cannot draw on its real lock screen)"
+  },
+  {
+   "where": "lockScreen/Shortcut",
+   "from": "(none: macOS shows it when the Mac locks)",
+   "to": "added: the global shortcut that toggles Lock screen mode"
+  },
+  {
+   "where": "nowPlaying/(unnamed card)",
+   "from": "AppleScript browser fallback (Safari Develop menu, Allow JavaScript from Apple Events)",
+   "to": "removed: AppleScript does not exist on Windows"
+  },
+  {
+   "where": "general/Permissions",
+   "from": "Audio capture, Accessibility, Camera, Automation, Location, Full Disk Access (macOS privacy panes)",
+   "to": "Camera and Location link to Windows privacy settings; the rest do not exist on Windows"
+  },
+  {
+   "where": "keys/Access",
+   "from": "Input Monitoring trust status",
+   "to": "removed: Windows needs no permission to see key presses"
+  }
+ ]
+}

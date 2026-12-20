@@ -2,16 +2,16 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "CommonJS",
-    "moduleResolution": "Node",
+    "moduleResolution": "node",
     "lib": ["ES2022", "DOM"],
-    "outDir": "app/dist",
-    "rootDir": "app/src",
-    "strict": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "types": ["node"]
+    "sourceMap": true
   },
-  "include": ["app/src/**/*.ts"],
-  "exclude": ["app/test/**"]
+  "include": ["src/**/*.ts"]
 }

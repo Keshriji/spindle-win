@@ -1,0 +1,26 @@
+name: Windows build
+# Builds the Windows installer on a Windows runner (NSIS needs no Wine there) and attaches it, plus latest.yml for the
+# auto-updater, to the public `latest-build` release of this repository.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', 'shared/**', 'extension/**', 'tools/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run dist
+      - name: Upload to the latest-build release
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release upload latest-build release/Spindle-Setup-*.exe release/latest.yml --clobber --repo "$GITHUB_REPOSITORY"

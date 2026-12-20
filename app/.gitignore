@@ -1,0 +1,5 @@
+extension/
+release/
+dist/
+node_modules/
+renderer/*.js

@@ -8,4 +8,10 @@ contextBridge.exposeInMainWorld('spindle', {
   command: (c: string) => ipcRenderer.send('spindle:command', c),
   setLockStage: (n: number) => ipcRenderer.send('spindle:lockStage', n),
   closeLock: () => ipcRenderer.send('spindle:closeLock'),
+  setSetting: (k: string, v: unknown) => ipcRenderer.send('spindle:set', k, v),
+  action: (id: string) => ipcRenderer.send('spindle:action', id),
+  openLink: (url: string) => ipcRenderer.send('spindle:link', url),
+  setPane: (id: string) => ipcRenderer.send('spindle:pane', id),
+  setShortcut: (a: string) => ipcRenderer.send('spindle:shortcut', a),
+  windowAction: (a: string) => ipcRenderer.send('spindle:window', a),
 });

@@ -20,8 +20,8 @@ interface FileFormat {
 }
 
 /** Things that only exist on Windows. `lockShortcut` is the global shortcut that toggles Lock screen mode (Electron accelerator syntax). */
-export interface WindowsSettings { lockShortcut: string }
-export const WINDOWS_DEFAULTS: WindowsSettings = { lockShortcut: 'Control+Alt+L' };
+export interface WindowsSettings { lockShortcut: string; settingsPane: string }   // settingsPane = macOS `s.settingsPane`: reopen where you left off
+export const WINDOWS_DEFAULTS: WindowsSettings = { lockShortcut: 'Control+Alt+L', settingsPane: 'nowPlaying' };
 
 export interface ImportReport {
   applied: string[];
@@ -139,8 +139,10 @@ export class SettingsStore extends EventEmitter {
       if (c !== undefined) (this.data as unknown as Record<string, unknown>)[name] = c;
     }
     // Fields we do not know: keep them. Known names with a bad type are also kept in `extra` so nothing is lost silently.
-    const w = parsed.windows?.lockShortcut;
-    if (typeof w === 'string' && w.trim() !== '') this.win.lockShortcut = w;
+    for (const k of Object.keys(WINDOWS_DEFAULTS) as (keyof WindowsSettings)[]) {
+      const w = parsed.windows?.[k];
+      if (typeof w === 'string' && w.trim() !== '') this.win[k] = w;
+    }
     this.extra = { ...(parsed.extra ?? {}) };
     for (const [k, v] of Object.entries(stored)) {
       if (!(k in META)) this.extra[k] = v;

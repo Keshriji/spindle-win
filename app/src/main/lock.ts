@@ -27,6 +27,7 @@ export class LockController {
     w.setMenuBarVisibility(false);
     w.on('closed', () => { this.win = null; if (this.autoClose) clearTimeout(this.autoClose); this.hooks.onOpenChange(false); });
     w.loadFile(path.join(__dirname, '../../renderer/lock.html')).then(() => { w.show(); w.focus(); this.hooks.send(w); });
+    if (process.env.SPINDLE_SHOT_DIR) setTimeout(() => { w.webContents.capturePage().then((i) => require('node:fs').writeFileSync(path.join(process.env.SPINDLE_SHOT_DIR!, 'lock-window.png'), i.toPNG())).catch(() => {}); }, 5000);   // development only
     this.hooks.onOpenChange(true);
     if (autoCloseMs) this.autoClose = setTimeout(() => this.close(), autoCloseMs);       // "Preview for 10 seconds"
   }

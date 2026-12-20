@@ -4,7 +4,7 @@ import type { RGB } from '../core/okcolor';
 
 /** What the main process sends every window (channel `spindle:state`). */
 export interface RTrack { title: string; artist: string; artworkURL: string | null; position: number; duration: number; isPlaying: boolean; polledAt: number; source: string }
-export interface AppState { settings: SettingsData; track: RTrack | null; lyrics: LyricLine[]; tint: RGB; audioLevel: number; audioAgeMs: number; bands: number[] }
+export interface AppState { windows?: { lockShortcut: string; shortcutOk: boolean }; accent?: string; pane?: string; settings: SettingsData; track: RTrack | null; lyrics: LyricLine[]; tint: RGB; audioLevel: number; audioAgeMs: number; bands: number[] }
 
 export interface SpindleApi {
   onState(cb: (s: AppState) => void): void;
@@ -14,6 +14,12 @@ export interface SpindleApi {
   command(cmd: string): void;
   setLockStage(n: number): void;
   closeLock(): void;
+  setSetting(key: string, value: number | boolean | string[]): void;
+  action(id: string): void;
+  openLink(url: string): void;
+  setPane(id: string): void;
+  windowAction(a: 'close' | 'minimize'): void;
+  setShortcut(accelerator: string): void;
 }
 declare global { interface Window { spindle: SpindleApi } }
 

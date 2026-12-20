@@ -1,0 +1,77 @@
+{
+  "name": "spindle-windows",
+  "productName": "Spindle",
+  "version": "0.1.0",
+  "description": "Spindle for Windows: the music island, lyrics visualisers and Beat Glow, ported from the macOS app.",
+  "private": true,
+  "main": "dist/main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && npm run build:renderer",
+    "build:renderer": "esbuild src/renderer/glow.ts src/renderer/island.ts src/renderer/lock.ts src/renderer/settings.ts src/renderer/audio.ts --bundle --format=iife --outdir=renderer --define:__VERSION__=\\\"0.1.0\\\"",
+    "test": "node --import tsx --test test/*.test.ts",
+    "gen:settings": "python3 ../tools/extract_settings.py \"$MAC_SOURCES\" && python3 ../tools/extract_controls.py \"$MAC_SOURCES\" && python3 ../tools/gen_settings_ts.py",
+    "dist": "node scripts/prepare.js && npm run build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "tsx": "^4.23.16",
+    "typescript": "5.6"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "app.spindle.windows",
+    "productName": "Spindle",
+    "copyright": "Spindle",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "renderer/**",
+      "assets/**",
+      "extension/**",
+      "native/**",
+      "package.json"
+    ],
+    "extraResources": [],
+    "asarUnpack": [
+      "native/**",
+      "extension/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "Spindle-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Spindle",
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Spindle"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/Keshriji/spindle-win/releases/download/latest-build/"
+      }
+    ]
+  }
+}

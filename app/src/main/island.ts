@@ -25,10 +25,7 @@ export class IslandWindow {
     this.win.setAlwaysOnTop(true, 'screen-saver');          // above full-screen apps, like .statusBar + fullScreenAuxiliary
     this.win.setVisibleOnAllWorkspaces(true);
     this.win.setIgnoreMouseEvents(true, { forward: true });
-    this.win.show();
-    this.win.loadFile(path.join(__dirname, '../../renderer/island.html'))
-      .then(() => this.win.showInactive())
-      .catch((e) => { console.error('island load failed', e); this.win.show(); });
+    this.win.loadFile(path.join(__dirname, '../../renderer/island.html')).then(() => this.win.showInactive());
     this.timer = setInterval(() => this.track(), 100);
     screen.on('display-metrics-changed', () => this.reposition());
     screen.on('display-added', () => this.reposition());

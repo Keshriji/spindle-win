@@ -14,6 +14,7 @@ export interface SpindleApi {
   command(cmd: string): void;
   setLockStage(n: number): void;
   closeLock(): void;
+  cover(url: string): Promise<string | null>;
   setSetting(key: string, value: number | boolean | string[]): void;
   action(id: string): void;
   openLink(url: string): void;

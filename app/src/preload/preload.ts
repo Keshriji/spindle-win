@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('spindle', {
   command: (c: string) => ipcRenderer.send('spindle:command', c),
   setLockStage: (n: number) => ipcRenderer.send('spindle:lockStage', n),
   closeLock: () => ipcRenderer.send('spindle:closeLock'),
+  cover: (url: string) => ipcRenderer.invoke('spindle:cover', url) as Promise<string | null>,
   setSetting: (k: string, v: unknown) => ipcRenderer.send('spindle:set', k, v),
   action: (id: string) => ipcRenderer.send('spindle:action', id),
   openLink: (url: string) => ipcRenderer.send('spindle:link', url),

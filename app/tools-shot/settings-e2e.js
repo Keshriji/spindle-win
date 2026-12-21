@@ -43,10 +43,10 @@ app.whenReady().then(async () => {
   check('stepper eqBars 5 -> 6', store.get('eqBars') === 6, store.get('eqBars'));
   await go('lyrics');
   const soon = await js(`[...document.querySelectorAll('div')].filter(d => d.textContent === 'SOON').length`);
-  check('15 of 16 lyric styles are marked SOON and not selectable', soon === 15, soon);
+  check('12 of 16 lyric styles are marked SOON and not selectable', soon === 12, soon);
   await js(`(() => { const t = [...document.querySelectorAll('[data-key=lyricStyle]')]; document.title = t.length; })()`);
   const selectable = await js(`document.querySelectorAll('[data-key=lyricStyle]').length`);
-  check('only 1 lyric style tile is clickable', selectable === 1, selectable);
+  check('only the 4 built lyric styles are clickable', selectable === 4, selectable);
   await go('general');
   const dim = await js(`[...document.querySelectorAll('div')].some(d => d.textContent.includes('COMING SOON'))`);
   check('unbuilt controls are tagged COMING SOON', dim === true, dim);

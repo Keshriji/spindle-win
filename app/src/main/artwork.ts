@@ -27,3 +27,22 @@ export async function loadArtwork(url: string, fetchFn: typeof fetch = fetch): P
     return { mean, tint: glowTint(mean), side, rgba };
   } catch { return null; }
 }
+
+/**
+ * A cover at up to 1400 px as a data: URL, for the Mist backdrop (HiResCover in the Swift). A page cannot read a cover
+ * from another site into WebGL (it would be tainted), so the main process fetches it. Never scales up. UNVERIFIED on Windows/Electron.
+ */
+export async function fetchCover(url: string, fetchFn: typeof fetch = fetch): Promise<string | null> {
+  if (typeof url !== 'string' || url.length > 4000 || !/^https?:\/\//i.test(url)) return null;
+  try {
+    const res = await fetchFn(url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length === 0 || buf.length > 15_000_000) return null;
+    let img = nativeImage.createFromBuffer(buf);
+    if (img.isEmpty()) return null;
+    const { width, height } = img.getSize(), longest = Math.max(width, height);
+    if (longest > 1400) { const k = 1400 / longest; img = img.resize({ width: Math.round(width * k), height: Math.round(height * k), quality: 'best' }); }
+    return `data:image/jpeg;base64,${img.toJPEG(92).toString('base64')}`;
+  } catch { return null; }
+}

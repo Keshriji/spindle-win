@@ -9,7 +9,7 @@ import { IslandWindow } from './island';
 import { LockController } from './lock';
 import { createTray } from './tray';
 import { GlowWindow } from './glow';
-import { loadArtwork } from './artwork';
+import { loadArtwork, fetchCover } from './artwork';
 import { AudioCapture } from './audio';
 import { MediaSession } from './media';
 import { initLog } from './log';
@@ -99,6 +99,7 @@ app.whenReady().then(async () => {
   ipcMain.on('spindle:fit', (e, w: number, h: number) => { if (e.sender.id === island.win.webContents.id && w > 0 && h > 0 && w < 2000 && h < 1200) island.fit(w, h); });
   ipcMain.on('spindle:command', (e, c: unknown) => { if (ours(e.sender.id) && typeof c === 'string' && COMMANDS.test(c)) route(c); });
   ipcMain.on('spindle:lockStage', (e, n: unknown) => { if (e.sender.id === lock.webContentsId && Number.isInteger(n) && (n as number) >= 0 && (n as number) <= 2) settings.set('lockStage', n as number); });
+  ipcMain.handle('spindle:cover', async (e, url: unknown) => (e.sender.id === lock.webContentsId && typeof url === 'string' ? fetchCover(url) : null));
   ipcMain.on('spindle:closeLock', (e) => { if (e.sender.id === lock.webContentsId) lock.close(); });
 
   // Settings window requests. Names and values are checked here again: the page is not trusted.

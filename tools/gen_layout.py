@@ -76,7 +76,7 @@ for pid, title, icon, sec in PANES:
         item["conditions"] = [cond(x) for x in c.get("conditions", []) if x not in (owner and [])]
         b = c.get("bindings") or ([c["binding"]] if c.get("binding") else [])
         item["implemented"] = all(x in implemented for x in b) if b else (c["kind"] == "info" and not c.get("dynamic"))
-        if item.get("binding") == "lyricStyle": item["enabledOptions"] = [0, 1, 2, 3, 4, 5, 6]   # Constellation, Big Words, Focus, Terminal, Aura, Mist, Lens are built; the rest show "Soon"
+        if item.get("binding") == "lyricStyle": item["enabledOptions"] = [0, 1, 2, 3, 4, 5, 6, 7, 13, 14]   # Constellation, Big Words, Focus, Terminal, Aura, Mist, Lens, Web, Tideline, Polaris are built; the rest show "Soon"
         if item.get("label") in ACTIONS:
             item["action"] = ACTIONS[item["label"]]; item["implemented"] = True
         if item.get("label") == "Extension folder":

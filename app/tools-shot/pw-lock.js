@@ -4,7 +4,7 @@ const { chromium } = require('/opt/npm-global/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
 const S = Object.fromEntries(JSON.parse(fs.readFileSync(path.resolve(root, '../shared/settings.schema.json'))).settings.map((s) => [s.name, s.default]));
-const cover = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'fixtures/test-cover.png')).toString('base64');
+const cover = 'data:image/png;base64,' + fs.readFileSync(process.env.COVER || path.join(__dirname, 'fixtures/test-cover.png')).toString('base64');
 const texts = ['Driving through the quiet town', 'Lights are low and the road is wide', 'Nothing left to say tonight', 'We keep the radio on', 'Hold the line hold the line', 'Dawn is coming up behind us', 'And the song goes on and on', 'Counting stars on the dashboard', 'Wherever the highway leads', 'Bring me home before the sun'];
 const lines = texts.map((s, i) => ({ t: i * 4, s }));
 (async () => {

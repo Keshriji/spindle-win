@@ -14,7 +14,7 @@ You are continuing a project from a previous chat. I am porting my macOS app Spi
 
 Attached: spindle-windows.zip (the Windows port so far), sindle-main_5.zip (the original macOS source, the single source of truth: use "sindle-main 4/Sources"), and my original brief.
 
-FIRST: unzip both, read HANDOFF.md, PORTING_STATUS.md and docs/ARCHITECTURE.md in spindle-windows, then run the setup commands in HANDOFF.md and `npm test` to confirm the 134 tests pass. Do not rewrite anything that already works.
+FIRST: unzip both, read HANDOFF.md, PORTING_STATUS.md and docs/ARCHITECTURE.md in spindle-windows, then run the setup commands in HANDOFF.md and `npm test` to confirm the 186 tests pass. Do not rewrite anything that already works.
 
 My requirements (unchanged): the Windows app must look, feel and behave like the macOS one. macOS is the source of truth. Port algorithms and constants 1:1 from the Swift (re-read the Swift file before porting each piece, never from memory). Do not invent controls or colours; no dummy settings; never claim parity without testing; be honest about what is unverified (nothing has ever run on Windows). The notch must sit at the top-centre of the screen under the camera (not a floating pill). Lock-screen mode is a full-screen mode toggled by a global shortcut (Ctrl+Alt+L).
 
@@ -22,14 +22,17 @@ Then continue from "Next steps" in HANDOFF.md, in this order unless I say otherw
 ```
 
 ## State at handoff (2026-12-21)
-- Stack: Electron 33 + TypeScript + Canvas2D/WebGL2; native helper = PowerShell script for the Windows media session. 134 unit tests pass; typecheck clean for core/renderer (main/preload not re-checked last session: no Electron types offline).
-- Built: settings model (119 settings, macOS import/export, unknown fields kept); lyrics client; browser-extension bridge (extension reused unchanged); beat analysis + system-audio capture (Chromium loopback); artwork colours; Beat Glow (4 styles); notch island (closed wings + open compact card); lock screen mode (3 looks, Ctrl+Alt+L, shortcut recorder in Settings); Settings window (12 panes, 135 controls generated from SettingsUI.swift, 49 effective, the rest shown "Coming soon"); lyric styles 0-6 (Constellation default full-screen with its Smoky backdrop, Big Words, Focus, Terminal, Aura, Mist (WebGL2 fog shader), Lens stage) and their Classic backdrops; media session helper; tray; login item; logging; updater; packaging (win-unpacked zip/7z; NSIS via CI workflow).
-- NOT built: lyric styles 7-15 (Web, Chrome, Orbit, Fly, Spiral, Plunge, Tideline, Polaris, Globe: fall back to scrolling lines, tiles show "SOON"); **Fluid backdrop (the DEFAULT Lyrics background, `lyricBgStyle` = 1: users see a blurred-cover fallback until it is built)**; island dashboard/pages/pop-ups/glass; demo equaliser bars (the Equalizer footer promises them); desktop widget; desktop lyrics; wallpapers + library + live wallpaper; key sounds; headphones; edge bars; Face Unlock; calendar; licensing/trial; clipboard/notes/timers; Settings tile previews; code signing; NSIS installer build here.
+- Stack: Electron 33 + TypeScript + Canvas2D/WebGL2; native helper = PowerShell script for the Windows media session. 186 unit tests pass; typecheck clean for core/renderer (main/preload not re-checked last session: no Electron types offline).
+- Built: settings model (119 settings, macOS import/export, unknown fields kept); lyrics client; browser-extension bridge (extension reused unchanged); beat analysis + system-audio capture (Chromium loopback); artwork colours; Beat Glow (4 styles); notch island (closed wings + open compact card); lock screen mode (3 looks, Ctrl+Alt+L, shortcut recorder in Settings); Settings window (12 panes, 135 controls generated from SettingsUI.swift, 49 effective, the rest shown "Coming soon"); lyric styles 0-7, 13, 14 (Constellation default full-screen with its Smoky backdrop, Big Words, Focus, Terminal, Aura, Mist (WebGL2 fog shader), Lens stage, Web, Tideline, Polaris) their Classic backdrops, and the Fluid background (the default); media session helper; tray; login item; logging; updater; packaging (win-unpacked zip/7z; NSIS via CI workflow).
+- NOT built: lyric styles 8-12 and 15 (8 Chrome, 9 Orbit, 10 Kinetic, 11 Spiral, 12 single-word Kinetic, 15 Globe: fall back to scrolling lines, tiles show "SOON"); island dashboard/pages/pop-ups/glass; demo equaliser bars (the Equalizer footer promises them); desktop widget; desktop lyrics; wallpapers + library + live wallpaper; key sounds; headphones; edge bars; Face Unlock; calendar; licensing/trial; clipboard/notes/timers; Settings tile previews; code signing; NSIS installer build here.
 - NEVER RUN ON WINDOWS: WASAPI loopback path, `native/media.ps1`, tray, login item, hover polling (`screen.getCursorScreenPoint`), DWM transparency, packaged exe, updater.
 - Open calibration/decisions: Hann window gain for beat analysis (`DEFAULT_HANN_GAIN`, needs a Mac-captured reference signal); licence server must accept `platform: "windows"` (macOS sends "mac" and checks "is a Mac key"); Face Unlock on Windows (Windows Hello?); calendar source; fonts (SF not licensed: Segoe UI Variable fallback); canvas vs CoreGraphics downscale difference in artwork colours.
 
+## Where the last session stopped
+Orbit (style 9): `core/orbit.ts` is ported and tested; the renderer, the ChromeBackdrop and the wiring are NOT done (see PORTING_STATUS.md). Remaining styles after that: Spiral (11), Kinetic (10), single-word Kinetic (12), Globe (15), Chrome (8, the largest). Then island, widgets, wallpapers, native features (see below).
+
 ## Next steps (detail)
-1. Lyric styles (next: Web, Chrome, then the rest; consider the Fluid backdrop first since it is the default background): sources are `LockWeb.swift`, `OrbitLyricsStageView.swift`, `Chrome/`, `Globe/`, `Polaris/`, `Spiral/`, `Tideline/`, `Well/` etc. in `Sources`. Add each to `STAGE_STYLES` (and `STYLE_BACKDROPS` if its Classic backdrop is drawn) in `src/renderer/lock.ts` only when it renders, then add its index to `enabledOptions` in `tools/gen_layout.py`. Pattern used for Aura/Mist/Lens: pure maths in `src/core/<style>.ts` with tests derived from the Swift, drawing in `src/renderer/<style>.ts`, a headless render with `tools-shot/pw-lock.js` that you actually look at. Their Metal shaders (14, runtime-compiled MSL) port to GLSL ES 3.0/WebGL2.
+1. Lyric styles (next: Chrome, then the rest): sources are `OrbitLyricsStageView.swift`, `Chrome/`, `Globe/`, `Polaris/`, `Spiral/`, `Tideline/`, `Well/` etc. in `Sources`. Add each to `STAGE_STYLES` (and `STYLE_BACKDROPS` if its Classic backdrop is drawn) in `src/renderer/lock.ts` only when it renders, then add its index to `enabledOptions` in `tools/gen_layout.py`. Pattern used for Aura/Mist/Lens: pure maths in `src/core/<style>.ts` with tests derived from the Swift, drawing in `src/renderer/<style>.ts`, a headless render with `tools-shot/pw-lock.js` that you actually look at. Their Metal shaders (14, runtime-compiled MSL) port to GLSL ES 3.0/WebGL2.
 2. Island: read `IslandView.swift` (dashboard, pages, toasts, glass); extend `src/renderer/island.ts` and `src/core/notch.ts`.
 3. Anything with native hooks: Electron has no key-hook/volume/brightness API; use PowerShell/WMI helpers like `native/media.ps1` or a prebuilt native module, and mark unverified.
 
@@ -38,7 +41,7 @@ Then continue from "Next steps" in HANDOFF.md, in this order unless I say otherw
 unzip spindle-windows.zip && unzip sindle-main_5.zip -d src
 MAC_SOURCES="$PWD/src/sindle-main/sindle-main 4/Sources"
 cd spindle-windows/app && npm install        # downloads Electron (needs github.com access)
-npm run typecheck && npm test                 # expect 134 pass
+npm run typecheck && npm test                 # expect 186 pass
 npm run build                                 # tsc + esbuild bundles renderer/*.js
 # headless UI checks (Linux): 
 apt-get install -y xvfb xcompmgr x11-xserver-utils && pip install pillow python-xlib --break-system-packages
@@ -63,6 +66,6 @@ Packaging: `npm run dist` on Windows (NSIS + latest.yml; CI in `.github/workflow
 - A setting counts as "implemented" only if code in `app/src/{main,renderer}` (comments, `tray.ts`, `settings.ts` excluded) actually reads it; `gen_layout.py` computes that automatically. Keep it honest.
 - The tool call time limit is ~300 s; long jobs (7z, installer) must be split. Background processes are killed when a call returns.
 - Fix the test only when the Swift proves the test wrong: re-derive expectations from the Swift source (this caught several wrong test expectations, and several real extractor bugs).
-- The default `lyricBgStyle` is 1 (Fluid), not 0: always set it to 0 in renders when checking a style's own backdrop, or you will be looking at the fallback.
+- The default `lyricBgStyle` is 1 (Fluid), not 0: set it to 0 in renders when checking a style's own Classic backdrop, or you will be looking at the Fluid gradient.
 - When a test fails, check the Swift before changing code: of the 6 failing test runs this session, all 6 were wrong test expectations (floating-point wrap at a schedule boundary, a clamp I forgot, a miscounted word length), none a port bug; but never assume it.
 - Canvas shadows/filters are in device pixels and ignore the transform: multiply by devicePixelRatio (Mist and Lens do; `stages.ts` still does not).

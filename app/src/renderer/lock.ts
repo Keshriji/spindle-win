@@ -7,7 +7,12 @@ import { AuraDrumView } from './aura';
 import { MistBackdrop, mistTimeline, drawMistStage, upgradedCoverURL } from './mist';
 import { MistPlayhead } from '../core/mist';
 import { LensStage, LensBackdropPainter } from './lens';
-import { loadHiCover } from './hicover';
+import { WebStage, WebBackdropPainter } from './web';
+import { loadHiCover, glowPaletteFromCover } from './hicover';
+import { PolarisView } from './polaris';
+import { TidelineView } from './tideline';
+import { FluidBackdrop } from './fluid';
+import { fluidDim } from '../core/fluid';
 import { SoftCover, SmokyBackdrop, drawAuraBackdrop } from './backdrops';
 import { auraLevel } from '../core/aura';
 import type { RGB } from '../core/okcolor';
@@ -38,9 +43,12 @@ const shade = h('div', { position: 'absolute', inset: 0, background: 'linear-gra
 const styleBg = document.createElement('canvas'); css(styleBg, { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, transition: 'opacity 1.6s ease-in-out' });
 const mistCanvas = document.createElement('canvas'); css(mistCanvas, { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, transition: 'opacity 1.6s ease-in-out' });   // Mist's cover and fog (WebGL2)
 backdrop.append(bdImg, bdDirect, bdSolid, styleBg, mistCanvas, dim, shade); root.append(backdrop);
+const fluidCanvas = document.createElement('canvas'); css(fluidCanvas, { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, transition: 'opacity .6s ease-in-out' });   // the Fluid background (WebGL2)
+backdrop.insertBefore(fluidCanvas, styleBg);
+const fluidGL = new FluidBackdrop(fluidCanvas); let lastFluidT = 0, fluidCoverFor: string | null | undefined;
 const mistGL = new MistBackdrop(mistCanvas), mistHead = new MistPlayhead();
 let mistCoverFor: string | null | undefined, wasMistBg = false, lastMistT = 0;
-const lensStage = new LensStage(), lensBg = new LensBackdropPainter();
+const lensStage = new LensStage(), lensBg = new LensBackdropPainter(), webStage = new WebStage(), webBg = new WebBackdropPainter(), polaris = new PolarisView(), tideline = new TidelineView();
 let lensCover: HTMLCanvasElement | null = null, lensCoverFor: string | null | undefined;
 async function loadMistCover(url: string | null): Promise<void> {
   if (!url) { await mistGL.setCover(null); return; }
@@ -115,9 +123,9 @@ let lastCur = -2, lastFrameT = performance.now(), lastStageT = 0, lastIdx: numbe
 const auraCursor = new Spring(0, 0.4, 0.76);     // .spring(response: 0.4, dampingFraction: 0.76)
 let lastTick = 0, tickCur = -1, auraCur = -2, auraFresh = true;
 /** The styles with a full-screen stage built so far. The others ( Web, Chrome, Orbit, Fly, Spiral, Plunge, Tideline, Polaris, Globe) fall back to the scrolling lines. */
-const STAGE_STYLES = [0, 1, 4, 5, 6];
+const STAGE_STYLES = [0, 1, 4, 5, 6, 7, 13, 14];
 /** Styles whose own backdrop is drawn (Classic background). The others show the blurred cover until theirs is ported. */
-const STYLE_BACKDROPS = [0, 4, 5, 6];
+const STYLE_BACKDROPS = [0, 4, 5, 6, 7, 13, 14];
 const mixWhite = (c: RGB): RGB => ({ r: (c.r + 1) / 2, g: (c.g + 1) / 2, b: (c.b + 1) / 2 });
 /** lightBackgroundInput: on a white background the whole stage is drawn inverted, so colours are handed over inverted (and darkened for album / rainbow). */
 function lightInput(c: RGB, mode: number): RGB { let { r, g, b } = c; if (mode === 0) r = g = b = 0.06; else if (mode !== 2) { r *= 0.62; g *= 0.62; b *= 0.62; } return { r: 1 - r, g: 1 - g, b: 1 - b }; }
@@ -156,8 +164,8 @@ function frame(now: number): void {
   const full = lyricsMode && STAGE_STYLES.includes(S.lyricStyle);          // fullStage(): the cover and the lines step aside, the stage fills the screen
   const ink = light ? '#141414' : '#fff';
 
-  // backdrop: blurred cover (not in record mode), Direct/White/Black in lyrics mode, Fluid falls back to the blurred cover
-  const classic = !(lyricsMode && (bg === 2 || bg === 3 || bg === 4));
+  // backdrop: blurred cover (not in record mode); in lyrics mode Fluid, Direct, White or Black replace it (classicBackdrop: lyricsOver)
+  const classic = !(lyricsMode && bg !== 0), fluidBg = lyricsMode && bg === 1;
   const ownBg = full && bg === 0 && STYLE_BACKDROPS.includes(S.lyricStyle);                     // LyricsBackdrop's Classic case: the style's own backdrop, with no extra dimming
   const bigWordsBg = lyricsMode && S.lyricStyle === 1 && classic;                               // BigWordsBackdrop: the cover full bleed, softened by 2 px
   if (bigWordsBg) css(bdImg, { left: 0, top: 0, width: W, height: H, filter: 'blur(2px)', opacity: 1 });
@@ -165,7 +173,7 @@ function frame(now: number): void {
   shade.style.opacity = bigWordsBg ? '1' : '0';
   bdDirect.style.opacity = lyricsMode && bg === 2 ? '1' : '0';
   bdSolid.style.background = bg === 3 ? '#fff' : '#000'; bdSolid.style.opacity = lyricsMode && (bg === 3 || bg === 4) ? '1' : '0';
-  let overlay = bigWordsBg ? 0.16 : 0.30 + S.lockDim * 0.2; if (ownBg) overlay = 0; if (lyricsMode && bg === 2) overlay = S.lockDim * 0.45; if (lyricsMode && (bg === 3 || bg === 4)) overlay = 0;
+  let overlay = bigWordsBg ? 0.16 : 0.30 + S.lockDim * 0.2; if (ownBg) overlay = 0; if (lyricsMode && bg === 2) overlay = S.lockDim * 0.45; if (lyricsMode && (bg === 3 || bg === 4)) overlay = 0; if (fluidBg) overlay = fluidDim(S.lockDim);
   dim.style.opacity = String(overlay);
   if (t?.artworkURL !== lastArt) { lastArt = t?.artworkURL; const u2 = t?.artworkURL ? `url("${t.artworkURL}")` : 'none'; bdImg.style.backgroundImage = bdDirect.style.backgroundImage = coverImg.style.backgroundImage = u2; disc.setArt(t?.artworkURL ?? null); }
 
@@ -230,7 +238,7 @@ function frame(now: number): void {
   const dtS = Math.min(0.1, (now - lastFrameT) / 1000); lastFrameT = now;
   if (full) {
     const key = `${lines.length}:${lines[0]?.t}:${lines[lines.length - 1]?.t}:${lines[lines.length - 1]?.s.length}`;
-    if (key !== chunkKey) { chunkKey = key; chunks = auraBuild(lines, false); lastCur = -2; mistHead.reset(); lensStage.configure(lines); }
+    if (key !== chunkKey) { chunkKey = key; chunks = auraBuild(lines, false); lastCur = -2; mistHead.reset(); lensStage.configure(lines); webStage.configure(lines); polaris.configure(lines); tideline.configure(lines); }
     const c = auraCurrent(chunks, lpos);
     if (lastCur === -2) { bigCursor.value = c; bigCursor.velocity = 0; }
     if (c !== lastCur) { lastCur = c; bigCursor.target = c; }
@@ -241,6 +249,9 @@ function frame(now: number): void {
       const sx = stage.getContext('2d')!; sx.setTransform(sdpr, 0, 0, sdpr, 0, 0); sx.clearRect(0, 0, W, H);
       const live = state.audioAgeMs + (now - lastStamp) < 1500, level = live ? state.audioLevel : 0.3, clockS = nowMs / 1000;
       if (style === 0) drawConstellation(sx, W, H, { words: chunks, pos: lpos, clock: clockS, level, colourFor: graphColour });
+      else if (style === 13) tideline.draw(sx, W, H, lpos, nowMs / 1000 - 978307200);
+      else if (style === 14) polaris.draw(sx, W, H, lpos, nowMs / 1000 - 978307200);
+      else if (style === 7) webStage.draw(sx, W, H, webStage.head.filtered(lpos), nowMs / 1000, wordColour);
       else if (style === 6) lensStage.draw(sx, W, H, lensStage.head.filtered(lpos), S.lensWeight, S.lensShake, wordColour);
       else if (style === 5) drawMistStage(sx, W, H, mistTimeline(chunks, W, H, S.mistWeight), mistHead.filtered(lpos), S.mistCamera, S.mistWeight, wordColour);
       else {
@@ -260,6 +271,15 @@ function frame(now: number): void {
     if (auraView.el.style.display !== 'none') { auraView.el.style.display = 'none'; auraView.clear(); auraFresh = true; }
   }
 
+  // Fluid: 30 frames a second, at half resolution on big screens (all soft gradient); not drawn when it is not showing
+  fluidCanvas.style.opacity = fluidBg ? '1' : '0';
+  if (fluidBg && now - lastFluidT >= 33) {
+    lastFluidT = now; if ((t?.artworkURL ?? null) !== fluidCoverFor) { fluidCoverFor = t?.artworkURL ?? null; void fluidGL.setCover(fluidCoverFor); }
+    const sc = W * sdpr > 1400 ? 0.5 : 1, fw = Math.max(1, Math.round(W * sdpr * sc)), fh = Math.max(1, Math.round(H * sdpr * sc));
+    if (fluidCanvas.width !== fw || fluidCanvas.height !== fh) { fluidCanvas.width = fw; fluidCanvas.height = fh; }
+    fluidGL.draw(now, S.fluidBlur);
+  }
+
   // the style's own backdrop, 20 frames a second
   const mistBg = ownBg && S.lyricStyle === 5;
   styleBg.style.opacity = ownBg && !mistBg ? '1' : '0'; mistCanvas.style.opacity = mistBg ? '1' : '0';
@@ -271,13 +291,14 @@ function frame(now: number): void {
     if (mistCanvas.width !== Math.round(W * sdpr)) { mistCanvas.width = Math.round(W * sdpr); mistCanvas.height = Math.round(H * sdpr); }
     mistGL.draw(now, lpos, mistTimeline(chunks, W, H, S.mistWeight), S.mistFog, S.mistCamera);
   }
-  if (ownBg && !mistBg && now - lastBgT >= (S.lyricStyle === 6 ? 33 : 50)) {
+  if (ownBg && !mistBg && now - lastBgT >= (S.lyricStyle === 6 || S.lyricStyle === 7 ? 33 : 50)) {
     lastBgT = now; soft.load(t?.artworkURL);
-    if (S.lyricStyle === 6 && (t?.artworkURL ?? null) !== lensCoverFor) { const u = lensCoverFor = t?.artworkURL ?? null; void loadHiCover(u).then((c) => { if (u === lensCoverFor) lensCover = c; }); }
+    if ((S.lyricStyle === 6 || S.lyricStyle === 7 || S.lyricStyle === 13 || S.lyricStyle === 14) && (t?.artworkURL ?? null) !== lensCoverFor) { const u = lensCoverFor = t?.artworkURL ?? null; void loadHiCover(u).then((c) => { if (u === lensCoverFor) { lensCover = c; { const gp = glowPaletteFromCover(c), ck = nowMs / 1000 - 978307200; polaris.setPalette(gp, ck); tideline.setPalette(gp, ck); } } }); }
     if (styleBg.width !== W * sdpr) { styleBg.width = W * sdpr; styleBg.height = H * sdpr; }
     const bx = styleBg.getContext('2d')!; bx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
     const ts = nowMs / 1000, live = state.audioAgeMs + (now - lastStamp) < 1500;
-    if (S.lyricStyle === 6) lensBg.draw(bx, W, H, ts, S.lensFog, live ? state.audioLevel : 0, lensCover);
+    if (S.lyricStyle === 7) webBg.draw(bx, W, H, (Date.now() / 1000 - 978307200) * S.webFlow, live ? state.audioLevel : 0, lensCover);
+    else if (S.lyricStyle === 6) lensBg.draw(bx, W, H, ts, S.lensFog, live ? state.audioLevel : 0, lensCover);
     else if (S.lyricStyle === 4) drawAuraBackdrop(bx, W, H, ts, auraLevel(live, state.audioLevel, ts), state.tint, soft);
     else smoky.draw(bx, W, H, ts, live, state.audioLevel, state.bands[0] ?? 0, state.tint, soft);
   }
